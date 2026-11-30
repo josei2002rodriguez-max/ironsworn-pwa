@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-iron-950: #141210;
+  --color-iron-900: #1c1917;
+  --color-iron-800: #292524;
+  --color-iron-700: #44403c;
+  --color-iron-500: #78716c;
+  --color-iron-400: #a8a29e;
+  --color-parchment: #e7dfd1;
+  --color-parchment-muted: #c2b8a3;
+  --color-ember: #d97706;
+  --color-blood: #b91c1c;
+  --color-moss: #4d7c0f;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--color-iron-950);
+    color: var(--color-parchment);
+  }
+
+  /* Barras de desplazamiento discretas */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #141210;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #44403c;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #78716c;
+  }
+}
