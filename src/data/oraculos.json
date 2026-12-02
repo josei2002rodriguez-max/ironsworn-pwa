@@ -1,0 +1,401 @@
+[
+  {
+    "id": "oraculo-accion",
+    "origen": "oficial",
+    "categoria": "Inspiración",
+    "nombre": "Oráculo 1: Acción",
+    "entradas": [
+      {"min":1,"max":1,"resultado":"Intrigar"},{"min":2,"max":2,"resultado":"Chocar"},{"min":3,"max":3,"resultado":"Debilitar"},{"min":4,"max":4,"resultado":"Iniciar"},{"min":5,"max":5,"resultado":"Crear"},
+      {"min":6,"max":6,"resultado":"Jurar"},{"min":7,"max":7,"resultado":"Vengar"},{"min":8,"max":8,"resultado":"Vigilar"},{"min":9,"max":9,"resultado":"Derrotar"},{"min":10,"max":10,"resultado":"Controlar"},
+      {"min":11,"max":11,"resultado":"Romper"},{"min":12,"max":12,"resultado":"Arriesgar"},{"min":13,"max":13,"resultado":"Rendir"},{"min":14,"max":14,"resultado":"Inspeccionar"},{"min":15,"max":15,"resultado":"Saquear"},
+      {"min":16,"max":16,"resultado":"Evadir"},{"min":17,"max":17,"resultado":"Asaltar"},{"min":18,"max":18,"resultado":"Desviar"},{"min":19,"max":19,"resultado":"Amenazar"},{"min":20,"max":20,"resultado":"Atacar"},
+      {"min":21,"max":21,"resultado":"Abandonar"},{"min":22,"max":22,"resultado":"Investigar"},{"min":23,"max":23,"resultado":"Sostener"},{"min":24,"max":24,"resultado":"Concentrar"},{"min":25,"max":25,"resultado":"Descubrir"},
+      {"min":26,"max":26,"resultado":"Romper brecha"},{"min":27,"max":27,"resultado":"Ayudar"},{"min":28,"max":28,"resultado":"Sostener firme"},{"min":29,"max":29,"resultado":"Ocultar"},{"min":30,"max":30,"resultado":"Fortificar"},
+      {"min":31,"max":31,"resultado":"Traicionar"},{"min":32,"max":32,"resultado":"Asegurar"},{"min":33,"max":33,"resultado":"Llegar"},{"min":34,"max":34,"resultado":"Afectar"},{"min":35,"max":35,"resultado":"Cambiar"},
+      {"min":36,"max":36,"resultado":"Defender"},{"min":37,"max":37,"resultado":"Debatir"},{"min":38,"max":38,"resultado":"Apoyar"},{"min":39,"max":39,"resultado":"Seguir"},{"min":40,"max":40,"resultado":"Construir"},
+      {"min":41,"max":41,"resultado":"Localizar"},{"min":42,"max":42,"resultado":"Soportar"},{"min":43,"max":43,"resultado":"Liberar"},{"min":44,"max":44,"resultado":"Perder"},{"min":45,"max":45,"resultado":"Reducir"},
+      {"min":46,"max":46,"resultado":"Escalar"},{"min":47,"max":47,"resultado":"Distraer"},{"min":48,"max":48,"resultado":"Viajar"},{"min":49,"max":49,"resultado":"Escoltar"},{"min":50,"max":50,"resultado":"Aprender"},
+      {"min":51,"max":51,"resultado":"Comunicar"},{"min":52,"max":52,"resultado":"Partir"},{"min":53,"max":53,"resultado":"Buscar"},{"min":54,"max":54,"resultado":"Cargar"},{"min":55,"max":55,"resultado":"Invocar"},
+      {"min":56,"max":56,"resultado":"Comandar"},{"min":57,"max":57,"resultado":"Rechazar"},{"min":58,"max":58,"resultado":"Encontrar"},{"min":59,"max":59,"resultado":"Entregar"},{"min":60,"max":60,"resultado":"Ocultarse"},
+      {"min":61,"max":61,"resultado":"Reforzar"},{"min":62,"max":62,"resultado":"Capturar"},{"min":63,"max":63,"resultado":"Continuar"},{"min":64,"max":64,"resultado":"Aprobar"},{"min":65,"max":65,"resultado":"Oponerse"},
+      {"min":66,"max":66,"resultado":"Maldecir"},{"min":67,"max":67,"resultado":"Revelar"},{"min":68,"max":68,"resultado":"Reunir"},{"min":69,"max":69,"resultado":"Desafiar"},{"min":70,"max":70,"resultado":"Transformar"},
+      {"min":71,"max":71,"resultado":"Perseverar"},{"min":72,"max":72,"resultado":"Servir"},{"min":73,"max":73,"resultado":"Comenzar"},{"min":74,"max":74,"resultado":"Mover"},{"min":75,"max":75,"resultado":"Coordinar"},
+      {"min":76,"max":76,"resultado":"Resistir"},{"min":77,"max":77,"resultado":"Esperar"},{"min":78,"max":78,"resultado":"Impresionar"},{"min":79,"max":79,"resultado":"Tomar"},{"min":80,"max":80,"resultado":"Oponerse con fuerza"},
+      {"min":81,"max":81,"resultado":"Explorar"},{"min":82,"max":82,"resultado":"Atraer"},{"min":83,"max":83,"resultado":"Cazar"},{"min":84,"max":84,"resultado":"Compartir"},{"min":85,"max":85,"resultado":"Destruir"},
+      {"min":86,"max":86,"resultado":"Evitar"},{"min":87,"max":87,"resultado":"Rechazar trato"},{"min":88,"max":88,"resultado":"Exigir"},{"min":89,"max":89,"resultado":"Explorar ruinas"},{"min":90,"max":90,"resultado":"Reforzar lazo"},
+      {"min":91,"max":91,"resultado":"Restaurar"},{"min":92,"max":92,"resultado":"Avanzar"},{"min":93,"max":93,"resultado":"Ordenar"},{"min":94,"max":94,"resultado":"Rehusar"},{"min":95,"max":95,"resultado":"Hallar"},
+      {"min":96,"max":96,"resultado":"Entregar carga"},{"min":97,"max":97,"resultado":"Esconder"},{"min":98,"max":98,"resultado":"Fortalecer"},{"min":99,"max":99,"resultado":"Presionar"},{"min":100,"max":100,"resultado":"Sacrificar"}
+    ]
+  },
+  {
+    "id": "oraculo-tema",
+    "origen": "oficial",
+    "categoria": "Inspiración",
+    "nombre": "Oráculo 2: Tema",
+    "entradas": [
+      {"min":1,"max":1,"resultado":"Riesgo"},{"min":2,"max":2,"resultado":"Habilidad"},{"min":3,"max":3,"resultado":"Precio"},{"min":4,"max":4,"resultado":"Aliado"},{"min":5,"max":5,"resultado":"Batalla"},
+      {"min":6,"max":6,"resultado":"Seguridad"},{"min":7,"max":7,"resultado":"Supervivencia"},{"min":8,"max":8,"resultado":"Arma"},{"min":9,"max":9,"resultado":"Herida"},{"min":10,"max":10,"resultado":"Refugio"},
+      {"min":11,"max":11,"resultado":"Líder"},{"min":12,"max":12,"resultado":"Miedo"},{"min":13,"max":13,"resultado":"Tiempo"},{"min":14,"max":14,"resultado":"Deber"},{"min":15,"max":15,"resultado":"Secreto"},
+      {"min":16,"max":16,"resultado":"Inocencia"},{"min":17,"max":17,"resultado":"Renombre"},{"min":18,"max":18,"resultado":"Dirección"},{"min":19,"max":19,"resultado":"Muerte"},{"min":20,"max":20,"resultado":"Honor"},
+      {"min":21,"max":21,"resultado":"Trabajo"},{"min":22,"max":22,"resultado":"Solución"},{"min":23,"max":23,"resultado":"Herramienta"},{"min":24,"max":24,"resultado":"Equilibrio"},{"min":25,"max":25,"resultado":"Amor"},
+      {"min":26,"max":26,"resultado":"Barrera"},{"min":27,"max":27,"resultado":"Creación"},{"min":28,"max":28,"resultado":"Decadencia"},{"min":29,"max":29,"resultado":"Comercio"},{"min":30,"max":30,"resultado":"Vínculo"},
+      {"min":31,"max":31,"resultado":"Esperanza"},{"min":32,"max":32,"resultado":"Superstición"},{"min":33,"max":33,"resultado":"Paz"},{"min":34,"max":34,"resultado":"Engaño"},{"min":35,"max":35,"resultado":"Historia"},
+      {"min":36,"max":36,"resultado":"Mundo"},{"min":37,"max":37,"resultado":"Juramento"},{"min":38,"max":38,"resultado":"Protección"},{"min":39,"max":39,"resultado":"Naturaleza"},{"min":40,"max":40,"resultado":"Opinión"},
+      {"min":41,"max":41,"resultado":"Carga"},{"min":42,"max":42,"resultado":"Venganza"},{"min":43,"max":43,"resultado":"Oportunidad"},{"min":44,"max":44,"resultado":"Facción"},{"min":45,"max":45,"resultado":"Peligro"},
+      {"min":46,"max":46,"resultado":"Corrupción"},{"min":47,"max":47,"resultado":"Libertad"},{"min":48,"max":48,"resultado":"Deuda"},{"min":49,"max":49,"resultado":"Odio"},{"min":50,"max":50,"resultado":"Posesión"},
+      {"min":51,"max":51,"resultado":"Extraño"},{"min":52,"max":52,"resultado":"Pasaje"},{"min":53,"max":53,"resultado":"Tierra"},{"min":54,"max":54,"resultado":"Criatura"},{"min":55,"max":55,"resultado":"Enfermedad"},
+      {"min":56,"max":56,"resultado":"Ventaja"},{"min":57,"max":57,"resultado":"Sangre"},{"min":58,"max":58,"resultado":"Idioma"},{"min":59,"max":59,"resultado":"Rumor"},{"min":60,"max":60,"resultado":"Debilidad"},
+      {"min":61,"max":61,"resultado":"Codicia"},{"min":62,"max":62,"resultado":"Familia"},{"min":63,"max":63,"resultado":"Recurso"},{"min":64,"max":64,"resultado":"Estructura"},{"min":65,"max":65,"resultado":"Sueño"},
+      {"min":66,"max":66,"resultado":"Comunidad"},{"min":67,"max":67,"resultado":"Guerra"},{"min":68,"max":68,"resultado":"Presagio"},{"min":69,"max":69,"resultado":"Premio"},{"min":70,"max":70,"resultado":"Destino"},
+      {"min":71,"max":71,"resultado":"Impulso"},{"min":72,"max":72,"resultado":"Poder"},{"min":73,"max":73,"resultado":"Memoria"},{"min":74,"max":74,"resultado":"Ruina"},{"min":75,"max":75,"resultado":"Misticismo"},
+      {"min":76,"max":76,"resultado":"Rival"},{"min":77,"max":77,"resultado":"Problema"},{"min":78,"max":78,"resultado":"Idea"},{"min":79,"max":79,"resultado":"Venganza antigua"},{"min":80,"max":80,"resultado":"Salud"},
+      {"min":81,"max":81,"resultado":"Camaradería"},{"min":82,"max":82,"resultado":"Enemigo"},{"min":83,"max":83,"resultado":"Religión"},{"min":84,"max":84,"resultado":"Espíritu"},{"min":85,"max":85,"resultado":"Fama"},
+      {"min":86,"max":86,"resultado":"Desolación"},{"min":87,"max":87,"resultado":"Fuerza"},{"min":88,"max":88,"resultado":"Conocimiento"},{"min":89,"max":89,"resultado":"Verdad"},{"min":90,"max":90,"resultado":"Búsqueda"},
+      {"min":91,"max":91,"resultado":"Orgullo"},{"min":92,"max":92,"resultado":"Pérdida"},{"min":93,"max":93,"resultado":"Ley"},{"min":94,"max":94,"resultado":"Senda"},{"min":95,"max":95,"resultado":"Advertencia"},
+      {"min":96,"max":96,"resultado":"Relación"},{"min":97,"max":97,"resultado":"Riqueza"},{"min":98,"max":98,"resultado":"Hogar"},{"min":99,"max":99,"resultado":"Estrategia"},{"min":100,"max":100,"resultado":"Suministros"}
+    ]
+  },
+  {
+    "id": "oraculo-region",
+    "origen": "oficial",
+    "categoria": "Lugares",
+    "nombre": "Oráculo 3: Región",
+    "entradas": [
+      {"min":1,"max":12,"resultado":"Las Islas del Escudo"},
+      {"min":13,"max":24,"resultado":"La Costa Quebrada"},
+      {"min":25,"max":34,"resultado":"Los Bosques Primigenios"},
+      {"min":35,"max":46,"resultado":"Las Tierras Anegadas"},
+      {"min":47,"max":60,"resultado":"El Refugio"},
+      {"min":61,"max":72,"resultado":"El Interior"},
+      {"min":73,"max":84,"resultado":"Las Colinas de la Tempestad"},
+      {"min":85,"max":94,"resultado":"Las Montañas de los Velos"},
+      {"min":95,"max":99,"resultado":"Los Yermos de la Devastación"},
+      {"min":100,"max":100,"resultado":"En otro lugar (más allá de las Tierras del Hierro)"}
+    ]
+  },
+  {
+    "id": "oraculo-lugar",
+    "origen": "oficial",
+    "categoria": "Lugares",
+    "nombre": "Oráculo 4: Lugar",
+    "entradas": [
+      {"min":1,"max":1,"resultado":"Escondite"},{"min":2,"max":2,"resultado":"Ruina"},{"min":3,"max":3,"resultado":"Mina"},{"min":4,"max":4,"resultado":"Yermo"},{"min":5,"max":5,"resultado":"Mística"},{"min":6,"max":6,"resultado":"Túmulo"},
+      {"min":7,"max":7,"resultado":"Puesto avanzado"},{"min":8,"max":8,"resultado":"Cueva"},{"min":9,"max":9,"resultado":"Fortaleza"},{"min":10,"max":10,"resultado":"Granja aislada"},{"min":11,"max":12,"resultado":"Campamento"},
+      {"min":13,"max":14,"resultado":"Asentamiento"},{"min":15,"max":16,"resultado":"Páramo"},{"min":17,"max":18,"resultado":"Bosque"},{"min":19,"max":20,"resultado":"Claro"},{"min":21,"max":22,"resultado":"Sendero"},
+      {"min":23,"max":24,"resultado":"Río"},{"min":25,"max":26,"resultado":"Vado"},{"min":27,"max":28,"resultado":"Cascada"},{"min":29,"max":30,"resultado":"Lago"},{"min":31,"max":32,"resultado":"Pantano"},
+      {"min":33,"max":34,"resultado":"Ciénaga"},{"min":35,"max":36,"resultado":"Turbera"},{"min":37,"max":38,"resultado":"Arroyo"},{"min":39,"max":40,"resultado":"Risco"},{"min":41,"max":42,"resultado":"Colina"},
+      {"min":43,"max":44,"resultado":"Meseta"},{"min":45,"max":46,"resultado":"Valle"},{"min":47,"max":48,"resultado":"Desfiladero"},{"min":49,"max":50,"resultado":"Paso de montaña"},{"min":51,"max":52,"resultado":"Cima"},
+      {"min":53,"max":54,"resultado":"Glaciar"},{"min":55,"max":56,"resultado":"Tundra"},{"min":57,"max":58,"resultado":"Costa"},{"min":59,"max":60,"resultado":"Bahía"},{"min":61,"max":62,"resultado":"Fiordo"},
+      {"min":63,"max":64,"resultado":"Acantilado"},{"min":65,"max":66,"resultado":"Isla"},{"min":67,"max":68,"resultado":"Cruce de caminos"},{"min":69,"max":70,"resultado":"Puente"},{"min":71,"max":72,"resultado":"Torre"},
+      {"min":73,"max":74,"resultado":"Santuario"},{"min":75,"max":76,"resultado":"Piedra rúnica"},{"min":77,"max":78,"resultado":"Círculo de piedras"},{"min":79,"max":80,"resultado":"Campo de batalla"},
+      {"min":81,"max":82,"resultado":"Cementerio"},{"min":83,"max":84,"resultado":"Aldea abandonada"},{"min":85,"max":86,"resultado":"Guarida"},{"min":87,"max":88,"resultado":"Bosque quemado"},
+      {"min":89,"max":90,"resultado":"Grieta"},{"min":91,"max":92,"resultado":"Pozo"},{"min":93,"max":94,"resultado":"Embarcadero"},{"min":95,"max":96,"resultado":"Cabaña de caza"},
+      {"min":97,"max":98,"resultado":"Puesto comercial"},{"min":99,"max":100,"resultado":"Anomalía sobrenatural"}
+    ]
+  },
+  {
+    "id": "oraculo-aguas-costeras",
+    "origen": "oficial",
+    "categoria": "Lugares",
+    "nombre": "Oráculo 5: Lugar en aguas costeras",
+    "entradas": [
+      {"min":1,"max":1,"resultado":"Flota"},{"min":2,"max":2,"resultado":"Sargazos"},{"min":3,"max":3,"resultado":"Pecio"},{"min":4,"max":4,"resultado":"Hielo marino"},{"min":5,"max":5,"resultado":"Mística marina"},
+      {"min":6,"max":10,"resultado":"Aguas abiertas"},{"min":11,"max":16,"resultado":"Ensenada"},{"min":17,"max":22,"resultado":"Bahía"},{"min":23,"max":30,"resultado":"Fiordo"},{"min":31,"max":38,"resultado":"Estuario"},
+      {"min":39,"max":46,"resultado":"Fondeadero"},{"min":47,"max":54,"resultado":"Isla rocosa"},{"min":55,"max":62,"resultado":"Arrecife"},{"min":63,"max":70,"resultado":"Cueva marina"},
+      {"min":71,"max":78,"resultado":"Aguas agitadas"},{"min":79,"max":85,"resultado":"Barco a la deriva"},{"min":86,"max":92,"resultado":"Rocas traicioneras"},{"min":93,"max":100,"resultado":"Guarida costera"}
+    ]
+  },
+  {
+    "id": "oraculo-descriptor-lugar",
+    "origen": "oficial",
+    "categoria": "Lugares",
+    "nombre": "Oráculo 6: Descriptor de un lugar",
+    "entradas": [
+      {"min":1,"max":2,"resultado":"Elevado"},{"min":3,"max":4,"resultado":"Remoto"},{"min":5,"max":6,"resultado":"Expuesto"},{"min":7,"max":8,"resultado":"Pequeño"},{"min":9,"max":10,"resultado":"Quebrado"},
+      {"min":11,"max":12,"resultado":"Diverso"},{"min":13,"max":14,"resultado":"Abrupto"},{"min":15,"max":16,"resultado":"Oscuro"},{"min":17,"max":18,"resultado":"Sombrío"},{"min":19,"max":20,"resultado":"Impugnado"},
+      {"min":21,"max":22,"resultado":"Siniestro"},{"min":23,"max":24,"resultado":"Salvaje"},{"min":25,"max":26,"resultado":"Fértil"},{"min":27,"max":28,"resultado":"Bloqueado"},{"min":29,"max":30,"resultado":"Antiguo"},
+      {"min":31,"max":32,"resultado":"Peligroso"},{"min":33,"max":34,"resultado":"Oculto"},{"min":35,"max":36,"resultado":"Ocupado"},{"min":37,"max":38,"resultado":"Rico"},{"min":39,"max":40,"resultado":"Grande"},
+      {"min":41,"max":42,"resultado":"Desolado"},{"min":43,"max":44,"resultado":"Muerto"},{"min":45,"max":46,"resultado":"Bajo"},{"min":47,"max":48,"resultado":"Hermoso"},{"min":49,"max":50,"resultado":"Fétido"},
+      {"min":51,"max":52,"resultado":"Abandonado"},{"min":53,"max":54,"resultado":"Helado"},{"min":55,"max":56,"resultado":"Profundo"},{"min":57,"max":58,"resultado":"Defendido"},{"min":59,"max":60,"resultado":"Olvidado"},
+      {"min":61,"max":62,"resultado":"Denso"},{"min":63,"max":64,"resultado":"Civilizado"},{"min":65,"max":66,"resultado":"Brumoso"},{"min":67,"max":68,"resultado":"Accesible"},{"min":69,"max":70,"resultado":"Silencioso"},
+      {"min":71,"max":72,"resultado":"Sagrado"},{"min":73,"max":74,"resultado":"Místico"},{"min":75,"max":76,"resultado":"Corrupto"},{"min":77,"max":78,"resultado":"Inestable"},{"min":79,"max":80,"resultado":"Escarpado"},
+      {"min":81,"max":82,"resultado":"Lluvioso"},{"min":83,"max":84,"resultado":"Aislado"},{"min":85,"max":86,"resultado":"En ruinas"},{"min":87,"max":88,"resultado":"Ventoso"},{"min":89,"max":90,"resultado":"Tranquilo"},
+      {"min":91,"max":92,"resultado":"Maldita"},{"min":93,"max":94,"resultado":"Inundado"},{"min":95,"max":96,"resultado":"Vigilado"},{"min":97,"max":98,"resultado":"Estéril"},{"min":99,"max":100,"resultado":"Hostil"}
+    ]
+  },
+  {
+    "id": "oraculo-nombre-asentamiento",
+    "origen": "oficial",
+    "categoria": "Asentamientos",
+    "nombre": "Oráculo 7: Nombre de un asentamiento",
+    "entradas": [
+      {"min":1,"max":15,"resultado":"Rasgo del paisaje (Ej: Alto Risco, Valle Gris, Roca Negra)"},
+      {"min":16,"max":30,"resultado":"Obra humana (Ej: Puente Viejo, Torre Rota, Muro Firme)"},
+      {"min":31,"max":45,"resultado":"Criatura local (Ej: Paso del Lobo, Nido del Cuervo, Guarida del Oso)"},
+      {"min":46,"max":60,"resultado":"Evento histórico (Ej: Campo de Sangre, Última Vigilia, Juramento Roto)"},
+      {"min":61,"max":75,"resultado":"Palabra en lengua antigua (Ej: Keld, Oakhaven, Skerry, Varn)"},
+      {"min":76,"max":90,"resultado":"Recurso o actividad (Ej: Fragua del Hierro, Mina Honda, Puerto Sal)"},
+      {"min":91,"max":100,"resultado":"Algo más... (Ej: Fin del Mundo, Susurro, Ceniza, Olvido)"}
+    ]
+  },
+  {
+    "id": "oraculo-asentamiento-prefijo",
+    "origen": "oficial",
+    "categoria": "Asentamientos",
+    "nombre": "Oráculo 8a: Nombre rápido (Prefijo)",
+    "entradas": [
+      {"min":1,"max":4,"resultado":"Sombrío"},{"min":5,"max":8,"resultado":"Verde"},{"min":9,"max":12,"resultado":"Lobo"},{"min":13,"max":16,"resultado":"Cuervo"},{"min":17,"max":20,"resultado":"Gris"},
+      {"min":21,"max":24,"resultado":"Rojo"},{"min":25,"max":28,"resultado":"Hacha"},{"min":29,"max":32,"resultado":"Gran"},{"min":33,"max":36,"resultado":"Madera"},{"min":37,"max":40,"resultado":"Bajo"},
+      {"min":41,"max":44,"resultado":"Blanco"},{"min":45,"max":48,"resultado":"Tormenta"},{"min":49,"max":52,"resultado":"Negro"},{"min":53,"max":56,"resultado":"Triste"},{"min":57,"max":60,"resultado":"Nuevo"},
+      {"min":61,"max":64,"resultado":"Piedra"},{"min":65,"max":68,"resultado":"Siniestro"},{"min":69,"max":72,"resultado":"Perdido"},{"min":73,"max":76,"resultado":"Alto"},{"min":77,"max":80,"resultado":"Roca"},
+      {"min":81,"max":84,"resultado":"Escudo"},{"min":85,"max":88,"resultado":"Espada"},{"min":89,"max":92,"resultado":"Escarcha"},{"min":93,"max":96,"resultado":"Espino"},{"min":97,"max":100,"resultado":"Largo"}
+    ]
+  },
+  {
+    "id": "oraculo-asentamiento-sufijo",
+    "origen": "oficial",
+    "categoria": "Asentamientos",
+    "nombre": "Oráculo 8b: Nombre rápido (Sufijo)",
+    "entradas": [
+      {"min":1,"max":4,"resultado":"páramo"},{"min":5,"max":8,"resultado":"vado"},{"min":9,"max":12,"resultado":"risco"},{"min":13,"max":16,"resultado":"vigía"},{"min":17,"max":20,"resultado":"esperanza"},
+      {"min":21,"max":24,"resultado":"bosque"},{"min":25,"max":28,"resultado":"cresta"},{"min":29,"max":32,"resultado":"piedra"},{"min":33,"max":36,"resultado":"refugio"},{"min":37,"max":40,"resultado":"caída"},
+      {"min":41,"max":44,"resultado":"río"},{"min":45,"max":48,"resultado":"campo"},{"min":49,"max":52,"resultado":"colina"},{"min":53,"max":56,"resultado":"puente"},{"min":57,"max":60,"resultado":"marca"},
+      {"min":61,"max":64,"resultado":"túmulo"},{"min":65,"max":68,"resultado":"tierra"},{"min":69,"max":72,"resultado":"salón"},{"min":73,"max":76,"resultado":"monte"},{"min":77,"max":80,"resultado":"roca"},
+      {"min":81,"max":84,"resultado":"arroyo"},{"min":85,"max":88,"resultado":"túnel"},{"min":89,"max":92,"resultado":"valle"},{"min":93,"max":96,"resultado":"agua"},{"min":97,"max":100,"resultado":"hogar"}
+    ]
+  },
+  {
+    "id": "oraculo-problema-asentamiento",
+    "origen": "oficial",
+    "categoria": "Asentamientos",
+    "nombre": "Oráculo 9: Problema de un asentamiento",
+    "entradas": [
+      {"min":1,"max":2,"resultado":"Forasteros rechazados"},{"min":3,"max":4,"resultado":"Descubrimiento peligroso"},{"min":5,"max":6,"resultado":"Presagios terribles"},{"min":7,"max":8,"resultado":"Desastre natural"},
+      {"min":9,"max":10,"resultado":"Viejas heridas reabiertas"},{"min":11,"max":12,"resultado":"Objeto importante perdido"},{"min":13,"max":14,"resultado":"Alguien es capturado"},{"min":15,"max":16,"resultado":"Fenómeno misterioso"},
+      {"min":17,"max":18,"resultado":"Rebelión contra un líder"},{"min":19,"max":20,"resultado":"Paria vengativo"},{"min":21,"max":22,"resultado":"Asentamiento rival"},{"min":23,"max":24,"resultado":"La naturaleza contraataca"},
+      {"min":25,"max":26,"resultado":"Alguien desaparece"},{"min":27,"max":28,"resultado":"Producción detenida"},{"min":29,"max":30,"resultado":"Asesinatos misteriosos"},{"min":31,"max":32,"resultado":"Deuda impagada"},
+      {"min":33,"max":34,"resultado":"Liderazgo injusto"},{"min":35,"max":36,"resultado":"Accidente desastroso"},{"min":37,"max":38,"resultado":"En alianza con el enemigo"},{"min":39,"max":40,"resultado":"Saqueadores acechan"},
+      {"min":41,"max":42,"resultado":"Pasado maldito"},{"min":43,"max":44,"resultado":"Inocente acusado"},{"min":45,"max":46,"resultado":"Corrompido por la magia oscura"},{"min":47,"max":48,"resultado":"Aislado por el mal tiempo"},
+      {"min":49,"max":50,"resultado":"Provisiones escasas"},{"min":51,"max":52,"resultado":"Enfermedad se propaga"},{"min":53,"max":54,"resultado":"Alianza rota"},{"min":55,"max":56,"resultado":"Ataque inminente"},
+      {"min":57,"max":58,"resultado":"Caravana perdida"},{"min":59,"max":60,"resultado":"Secreto oscuro revelado"},{"min":61,"max":62,"resultado":"Expedición urgente"},{"min":63,"max":64,"resultado":"Un líder cae"},
+      {"min":65,"max":66,"resultado":"Familias en conflicto"},{"min":67,"max":68,"resultado":"Líder incompetente"},{"min":69,"max":70,"resultado":"Belicismo imprudente"},{"min":71,"max":72,"resultado":"Bestia de caza"},
+      {"min":73,"max":74,"resultado":"Traicionado desde dentro"},{"min":75,"max":76,"resultado":"Tregua quebrantada"},{"min":77,"max":78,"resultado":"Fantasmas iracundos"},{"min":79,"max":80,"resultado":"Acosado por abominaciones"},
+      {"min":81,"max":82,"resultado":"Hambre y desesperación"},{"min":83,"max":84,"resultado":"Refugiados en apuros"},{"min":85,"max":86,"resultado":"Culto fanático"},{"min":87,"max":88,"resultado":"Disputa por recursos"},
+      {"min":89,"max":90,"resultado":"Heredero perdido"},{"min":91,"max":100,"resultado":"Tira dos veces en esta tabla"}
+    ]
+  },
+  {
+    "id": "oraculo-rol-pj",
+    "origen": "oficial",
+    "categoria": "Personajes",
+    "nombre": "Oráculo 10: Rol de un personaje",
+    "entradas": [
+      {"min":1,"max":2,"resultado":"Criminal"},{"min":3,"max":4,"resultado":"Sanador"},{"min":5,"max":6,"resultado":"Bandido"},{"min":7,"max":9,"resultado":"Guía"},{"min":10,"max":12,"resultado":"Intérprete / Bardo"},
+      {"min":13,"max":15,"resultado":"Minero"},{"min":16,"max":18,"resultado":"Mercenario"},{"min":19,"max":21,"resultado":"Paria"},{"min":22,"max":24,"resultado":"Vagabundo"},{"min":25,"max":27,"resultado":"Leñador"},
+      {"min":28,"max":30,"resultado":"Viajero"},{"min":31,"max":33,"resultado":"Practicante místico"},{"min":34,"max":36,"resultado":"Sacerdote"},{"min":37,"max":39,"resultado":"Marinero"},{"min":40,"max":42,"resultado":"Peregrino"},
+      {"min":43,"max":45,"resultado":"Ladrón"},{"min":46,"max":48,"resultado":"Aventurero"},{"min":49,"max":51,"resultado":"Forrajeador"},{"min":52,"max":54,"resultado":"Líder"},{"min":55,"max":58,"resultado":"Guardia"},
+      {"min":59,"max":62,"resultado":"Artesano"},{"min":63,"max":66,"resultado":"Explorador"},{"min":67,"max":70,"resultado":"Pastor"},{"min":71,"max":74,"resultado":"Pescador"},{"min":75,"max":79,"resultado":"Guerrero"},
+      {"min":80,"max":84,"resultado":"Cazador"},{"min":85,"max":89,"resultado":"Saqueador"},{"min":90,"max":94,"resultado":"Comerciante"},{"min":95,"max":99,"resultado":"Granjero"},{"min":100,"max":100,"resultado":"Rol inusual"}
+    ]
+  },
+  {
+    "id": "oraculo-proposito-pj",
+    "origen": "oficial",
+    "categoria": "Personajes",
+    "nombre": "Oráculo 11: Propósito de un personaje",
+    "entradas": [
+      {"min":1,"max":3,"resultado":"Obtener un objeto"},{"min":4,"max":6,"resultado":"Llegar a un acuerdo"},{"min":7,"max":9,"resultado":"Construir una relación"},{"min":10,"max":12,"resultado":"Socavar una relación"},
+      {"min":13,"max":15,"resultado":"Buscar la verdad"},{"min":16,"max":18,"resultado":"Saldar una deuda"},{"min":19,"max":21,"resultado":"Refutar un rumor"},{"min":22,"max":24,"resultado":"Enriquecerse"},
+      {"min":25,"max":27,"resultado":"Mejorar su reputación"},{"min":28,"max":30,"resultado":"Cumplir con su deber"},{"min":31,"max":33,"resultado":"Enriquecer a su comunidad"},{"min":34,"max":36,"resultado":"Cobrar una deuda"},
+      {"min":37,"max":39,"resultado":"Proteger un secreto"},{"min":40,"max":42,"resultado":"Difundir la fe"},{"min":43,"max":45,"resultado":"Vengarse"},{"min":46,"max":48,"resultado":"Proteger a una persona"},
+      {"min":49,"max":51,"resultado":"Proteger el statu quo"},{"min":52,"max":54,"resultado":"Progresar en estatus"},{"min":55,"max":57,"resultado":"Defender un lugar"},{"min":58,"max":60,"resultado":"Huir de algo"},
+      {"min":61,"max":63,"resultado":"Resolver una disputa"},{"min":64,"max":66,"resultado":"Encontrar un hogar"},{"min":67,"max":69,"resultado":"Encontrar una persona"},{"min":70,"max":72,"resultado":"Asegurar provisiones"},
+      {"min":73,"max":75,"resultado":"Tomar el poder"},{"min":76,"max":78,"resultado":"Restaurar una relación"},{"min":79,"max":81,"resultado":"Crear un objeto"},{"min":82,"max":84,"resultado":"Viajar a un lugar"},
+      {"min":85,"max":87,"resultado":"Asegurar recursos"},{"min":88,"max":90,"resultado":"Buscar redención"},{"min":91,"max":100,"resultado":"Tira dos veces en esta tabla"}
+    ]
+  },
+  {
+    "id": "oraculo-descriptor-pj",
+    "origen": "oficial",
+    "categoria": "Personajes",
+    "nombre": "Oráculo 12: Descriptor de un personaje",
+    "entradas": [
+      {"min":1,"max":2,"resultado":"Estoico"},{"min":3,"max":4,"resultado":"Atractivo"},{"min":5,"max":6,"resultado":"Atlético"},{"min":7,"max":8,"resultado":"Afligido"},{"min":9,"max":10,"resultado":"Cruel"},
+      {"min":11,"max":12,"resultado":"Enfadado"},{"min":13,"max":14,"resultado":"Cicatrizado"},{"min":15,"max":16,"resultado":"Demente"},{"min":17,"max":18,"resultado":"Arrogante"},{"min":19,"max":20,"resultado":"Valiente"},
+      {"min":21,"max":22,"resultado":"Incapaz"},{"min":23,"max":24,"resultado":"Tímido"},{"min":25,"max":26,"resultado":"Alegre"},{"min":27,"max":28,"resultado":"Desesperado"},{"min":29,"max":30,"resultado":"Astuto"},
+      {"min":31,"max":32,"resultado":"Generoso"},{"min":33,"max":34,"resultado":"Avaro"},{"min":35,"max":36,"resultado":"Cauteloso"},{"min":37,"max":38,"resultado":"Herido"},{"min":39,"max":40,"resultado":"Deshonesto"},
+      {"min":41,"max":42,"resultado":"Cansado"},{"min":43,"max":44,"resultado":"Resuelto"},{"min":45,"max":46,"resultado":"Vengativo"},{"min":47,"max":48,"resultado":"Devoto"},{"min":49,"max":50,"resultado":"Amargado"},
+      {"min":51,"max":52,"resultado":"Aventurero"},{"min":53,"max":54,"resultado":"Manipulador"},{"min":55,"max":56,"resultado":"Honrado"},{"min":57,"max":58,"resultado":"Impulsivo"},{"min":59,"max":60,"resultado":"Enfermo"},
+      {"min":61,"max":62,"resultado":"Temeroso"},{"min":63,"max":64,"resultado":"Fuerte"},{"min":65,"max":66,"resultado":"Reservado"},{"min":67,"max":68,"resultado":"Compasivo"},{"min":69,"max":70,"resultado":"Orgulloso"},
+      {"min":71,"max":72,"resultado":"Sabio"},{"min":73,"max":74,"resultado":"Sospechoso"},{"min":75,"max":76,"resultado":"Leal"},{"min":77,"max":78,"resultado":"Perspicaz"},{"min":79,"max":80,"resultado":"Rudo"},
+      {"min":81,"max":82,"resultado":"Anciano"},{"min":83,"max":84,"resultado":"Joven"},{"min":85,"max":86,"resultado":"Silencioso"},{"min":87,"max":88,"resultado":"Inquieto"},{"min":89,"max":90,"resultado":"Fanático"},
+      {"min":91,"max":92,"resultado":"Solitario"},{"min":93,"max":94,"resultado":"Intimidante"},{"min":95,"max":96,"resultado":"Ingenioso"},{"min":97,"max":98,"resultado":"Amable"},{"min":99,"max":100,"resultado":"Enigmático"}
+    ]
+  },
+  {
+    "id": "oraculo-nombres-hierro-a",
+    "origen": "oficial",
+    "categoria": "Nombres",
+    "nombre": "Oráculo 13a: Nombres del pueblo del Hierro (A)",
+    "entradas": [
+      {"min":1,"max":2,"resultado":"Solana"},{"min":3,"max":4,"resultado":"Keelan"},{"min":5,"max":6,"resultado":"Cadigan"},{"min":7,"max":8,"resultado":"Sola"},{"min":9,"max":10,"resultado":"Kodroth"},
+      {"min":11,"max":12,"resultado":"Kione"},{"min":13,"max":14,"resultado":"Katja"},{"min":15,"max":16,"resultado":"Tio"},{"min":17,"max":18,"resultado":"Artiga"},{"min":19,"max":20,"resultado":"Eos"},
+      {"min":21,"max":22,"resultado":"Bastien"},{"min":23,"max":24,"resultado":"Elli"},{"min":25,"max":26,"resultado":"Maura"},{"min":27,"max":28,"resultado":"Haleema"},{"min":29,"max":30,"resultado":"Abella"},
+      {"min":31,"max":32,"resultado":"Morter"},{"min":33,"max":34,"resultado":"Wulan"},{"min":35,"max":36,"resultado":"Mai"},{"min":37,"max":38,"resultado":"Farina"},{"min":39,"max":40,"resultado":"Pearce"},
+      {"min":41,"max":42,"resultado":"Wynne"},{"min":43,"max":44,"resultado":"Haf"},{"min":45,"max":46,"resultado":"Aeddon"},{"min":47,"max":48,"resultado":"Khinara"},{"min":49,"max":50,"resultado":"Milla"},
+      {"min":51,"max":52,"resultado":"Nakata"},{"min":53,"max":54,"resultado":"Kynan"},{"min":55,"max":56,"resultado":"Kiah"},{"min":57,"max":58,"resultado":"Jaggar"},{"min":59,"max":60,"resultado":"Beca"},
+      {"min":61,"max":62,"resultado":"Ikram"},{"min":63,"max":64,"resultado":"Melia"},{"min":65,"max":66,"resultado":"Sidan"},{"min":67,"max":68,"resultado":"Deshi"},{"min":69,"max":70,"resultado":"Tessa"},
+      {"min":71,"max":72,"resultado":"Sibila"},{"min":73,"max":74,"resultado":"Morien"},{"min":75,"max":76,"resultado":"Mona"},{"min":77,"max":78,"resultado":"Padma"},{"min":79,"max":80,"resultado":"Avella"},
+      {"min":81,"max":82,"resultado":"Naila"},{"min":83,"max":84,"resultado":"Lio"},{"min":85,"max":86,"resultado":"Cera"},{"min":87,"max":88,"resultado":"Ithela"},{"min":89,"max":90,"resultado":"Zhan"},
+      {"min":91,"max":92,"resultado":"Kaivan"},{"min":93,"max":94,"resultado":"Valeri"},{"min":95,"max":96,"resultado":"Hirsham"},{"min":97,"max":98,"resultado":"Pemba"},{"min":99,"max":100,"resultado":"Edda"}
+    ]
+  },
+  {
+    "id": "oraculo-nombres-hierro-b",
+    "origen": "oficial",
+    "categoria": "Nombres",
+    "nombre": "Oráculo 13b: Nombres del pueblo del Hierro (B)",
+    "entradas": [
+      {"min":1,"max":2,"resultado":"Segura"},{"min":3,"max":4,"resultado":"Gethin"},{"min":5,"max":6,"resultado":"Bataar"},{"min":7,"max":8,"resultado":"Basira"},{"min":9,"max":10,"resultado":"Joa"},
+      {"min":11,"max":12,"resultado":"Glynn"},{"min":13,"max":14,"resultado":"Toran"},{"min":15,"max":16,"resultado":"Arasen"},{"min":17,"max":18,"resultado":"Kuron"},{"min":19,"max":20,"resultado":"Griff"},
+      {"min":21,"max":22,"resultado":"Owena"},{"min":23,"max":24,"resultado":"Adda"},{"min":25,"max":26,"resultado":"Euros"},{"min":27,"max":28,"resultado":"Kova"},{"min":29,"max":30,"resultado":"Kara"},
+      {"min":31,"max":32,"resultado":"Morgan"},{"min":33,"max":34,"resultado":"Nanda"},{"min":35,"max":36,"resultado":"Tamara"},{"min":37,"max":38,"resultado":"Asha"},{"min":39,"max":40,"resultado":"Delos"},
+      {"min":41,"max":42,"resultado":"Torgan"},{"min":43,"max":44,"resultado":"Makari"},{"min":45,"max":46,"resultado":"Selva"},{"min":47,"max":48,"resultado":"Kimura"},{"min":49,"max":50,"resultado":"Rhian"},
+      {"min":51,"max":52,"resultado":"Tristan"},{"min":53,"max":54,"resultado":"Siorra"},{"min":55,"max":56,"resultado":"Sayer"},{"min":57,"max":58,"resultado":"Cortina"},{"min":59,"max":60,"resultado":"Vesna"},
+      {"min":61,"max":62,"resultado":"Kataka"},{"min":63,"max":64,"resultado":"Keyshia"},{"min":65,"max":66,"resultado":"Mila"},{"min":67,"max":68,"resultado":"Lili"},{"min":69,"max":70,"resultado":"Vigo"},
+      {"min":71,"max":72,"resultado":"Sadia"},{"min":73,"max":74,"resultado":"Malik"},{"min":75,"max":76,"resultado":"Dag"},{"min":77,"max":78,"resultado":"Kuno"},{"min":79,"max":80,"resultado":"Reva"},
+      {"min":81,"max":82,"resultado":"Kai"},{"min":83,"max":84,"resultado":"Kalina"},{"min":85,"max":86,"resultado":"Jihan"},{"min":87,"max":88,"resultado":"Hennion"},{"min":89,"max":90,"resultado":"Abram"},
+      {"min":91,"max":92,"resultado":"Aida"},{"min":93,"max":94,"resultado":"Myrtle"},{"min":95,"max":96,"resultado":"Nekun"},{"min":97,"max":98,"resultado":"Menna"},{"min":99,"max":100,"resultado":"Tahir"}
+    ]
+  },
+  {
+    "id": "oraculo-nombres-elficos",
+    "origen": "oficial",
+    "categoria": "Nombres",
+    "nombre": "Oráculo 14: Nombres élficos",
+    "entradas": [
+      {"min":1,"max":2,"resultado":"Arsula"},{"min":3,"max":4,"resultado":"Naidita"},{"min":5,"max":6,"resultado":"Belesunna"},{"min":7,"max":8,"resultado":"Vidarna"},{"min":9,"max":10,"resultado":"Ninsunu"},
+      {"min":11,"max":12,"resultado":"Balathu"},{"min":13,"max":14,"resultado":"Dorosi"},{"min":15,"max":16,"resultado":"Gezera"},{"min":17,"max":18,"resultado":"Zursan"},{"min":19,"max":20,"resultado":"Seleeku"},
+      {"min":21,"max":22,"resultado":"Utamara"},{"min":23,"max":24,"resultado":"Nebakay"},{"min":25,"max":26,"resultado":"Dismashk"},{"min":27,"max":28,"resultado":"Mitunu"},{"min":29,"max":30,"resultado":"Atani"},
+      {"min":31,"max":32,"resultado":"Kinzura"},{"min":33,"max":34,"resultado":"Sumula"},{"min":35,"max":36,"resultado":"Ukames"},{"min":37,"max":38,"resultado":"Ahmeshki"},{"min":39,"max":40,"resultado":"Ilsit"},
+      {"min":41,"max":42,"resultado":"Mayatanay"},{"min":43,"max":44,"resultado":"Etana"},{"min":45,"max":46,"resultado":"Gamanna"},{"min":47,"max":48,"resultado":"Nessana"},{"min":49,"max":50,"resultado":"Uralar"},
+      {"min":51,"max":52,"resultado":"Tishetu"},{"min":53,"max":54,"resultado":"Leucia"},{"min":55,"max":56,"resultado":"Sutahe"},{"min":57,"max":58,"resultado":"Dotani"},{"min":59,"max":60,"resultado":"Uktannu"},
+      {"min":61,"max":62,"resultado":"Retenay"},{"min":63,"max":64,"resultado":"Kendalanu"},{"min":65,"max":66,"resultado":"Tahuta"},{"min":67,"max":68,"resultado":"Mattissa"},{"min":69,"max":70,"resultado":"Anatu"},
+      {"min":71,"max":72,"resultado":"Aralu"},{"min":73,"max":74,"resultado":"Arakhi"},{"min":75,"max":76,"resultado":"Ibrahem"},{"min":77,"max":78,"resultado":"Sinosu"},{"min":79,"max":80,"resultado":"Jemshida"},
+      {"min":81,"max":82,"resultado":"Visapni"},{"min":83,"max":84,"resultado":"Hullata"},{"min":85,"max":86,"resultado":"Sidura"},{"min":87,"max":88,"resultado":"Kerihu"},{"min":89,"max":90,"resultado":"Ereshki"},
+      {"min":91,"max":92,"resultado":"Cybela"},{"min":93,"max":94,"resultado":"Anunna"},{"min":95,"max":96,"resultado":"Otani"},{"min":97,"max":98,"resultado":"Ditani"},{"min":99,"max":100,"resultado":"Faraza"}
+    ]
+  },
+  {
+    "id": "oraculo-otros-nombres",
+    "origen": "oficial",
+    "categoria": "Nombres",
+    "nombre": "Oráculo 15: Otros nombres (Gigantes, Varú y Trolls)",
+    "entradas": [
+      {"min":1,"max":4,"resultado":"Gigante: Chony"},{"min":5,"max":8,"resultado":"Gigante: Banda"},{"min":9,"max":12,"resultado":"Gigante: Jochu"},{"min":13,"max":16,"resultado":"Gigante: Kira"},
+      {"min":17,"max":20,"resultado":"Gigante: Khatir"},{"min":21,"max":24,"resultado":"Gigante: Chaidu"},{"min":25,"max":28,"resultado":"Gigante: Atan"},{"min":29,"max":33,"resultado":"Gigante: Buandu"},
+      {"min":34,"max":38,"resultado":"Varú: Vata"},{"min":39,"max":42,"resultado":"Varú: Zora"},{"min":43,"max":46,"resultado":"Varú: Jasna"},{"min":47,"max":50,"resultado":"Varú: Charna"},
+      {"min":51,"max":54,"resultado":"Varú: Tana"},{"min":55,"max":58,"resultado":"Varú: Soveen"},{"min":59,"max":62,"resultado":"Varú: Radka"},{"min":63,"max":66,"resultado":"Varú: Zlata"},
+      {"min":67,"max":71,"resultado":"Troll: Rattle"},{"min":72,"max":76,"resultado":"Troll: Scratch"},{"min":77,"max":81,"resultado":"Troll: Wallow"},{"min":82,"max":86,"resultado":"Troll: Groak"},
+      {"min":87,"max":91,"resultado":"Troll: Gimble"},{"min":92,"max":96,"resultado":"Troll: Scar"},{"min":97,"max":100,"resultado":"Troll: Cratch"}
+    ]
+  },
+  {
+    "id": "oraculo-accion-combate",
+    "origen": "oficial",
+    "categoria": "Combate y Trama",
+    "nombre": "Oráculo 16: Acción de combate",
+    "entradas": [
+      {"min":1,"max":3,"resultado":"Forzar una rendición"},
+      {"min":4,"max":6,"resultado":"Coordinarse con aliados"},
+      {"min":7,"max":9,"resultado":"Reunir refuerzos"},
+      {"min":10,"max":13,"resultado":"Aprovechar algo o a alguien"},
+      {"min":14,"max":17,"resultado":"Provocar una respuesta imprudente"},
+      {"min":18,"max":21,"resultado":"Intimidar o atemorizar"},
+      {"min":22,"max":25,"resultado":"Revelar una verdad sorprendente"},
+      {"min":26,"max":29,"resultado":"Cambiar de objetivo a alguien o algo más"},
+      {"min":30,"max":33,"resultado":"Destruir o inutilizar algo"},
+      {"min":34,"max":39,"resultado":"Tomar una acción decisiva"},
+      {"min":40,"max":45,"resultado":"Reforzar defensas"},
+      {"min":46,"max":52,"resultado":"Preparar una acción"},
+      {"min":53,"max":60,"resultado":"Usar el terreno para ganar ventaja"},
+      {"min":61,"max":68,"resultado":"Aprovechar la ventaja de un arma o habilidad"},
+      {"min":69,"max":78,"resultado":"Crear una oportunidad"},
+      {"min":79,"max":89,"resultado":"Atacar con precisión"},
+      {"min":90,"max":99,"resultado":"Atacar con fuerza bruta"},
+      {"min":100,"max":100,"resultado":"Tomar una acción completamente inesperada"}
+    ]
+  },
+  {
+    "id": "oraculo-fallo-mistico",
+    "origen": "oficial",
+    "categoria": "Combate y Trama",
+    "nombre": "Oráculo 17: Consecuencias de un fallo con las artes místicas",
+    "entradas": [
+      {"min":1,"max":4,"resultado":"Tu ritual tiene el efecto contrario al deseado"},
+      {"min":5,"max":8,"resultado":"Te ves consumido por el terror o el dolor"},
+      {"min":9,"max":12,"resultado":"Una persona o animal cercano sufre las consecuencias"},
+      {"min":13,"max":16,"resultado":"Atraes la atención de un ser o poder oscuro"},
+      {"min":17,"max":20,"resultado":"Tu mente se nubla con visiones aterradoras"},
+      {"min":21,"max":24,"resultado":"El entorno reacciona de forma violenta o antinatural"},
+      {"min":25,"max":28,"resultado":"Un objeto importante se corrompe o destruye"},
+      {"min":29,"max":32,"resultado":"Quedas debilitado físicamente por el esfuerzo"},
+      {"min":33,"max":36,"resultado":"Los espíritus cercanos se vuelven hostiles"},
+      {"min":37,"max":40,"resultado":"El ritual exige un sacrificio adicional inesperado"},
+      {"min":41,"max":44,"resultado":"Dejas una marca sobrenatural visible en ti o en el lugar"},
+      {"min":45,"max":48,"resultado":"El tiempo se distorsiona y pierdes horas valiosas"},
+      {"min":49,"max":52,"resultado":"Pierdes temporalmente la capacidad de realizar rituales"},
+      {"min":53,"max":56,"resultado":"Un secreto tuyo queda expuesto a fuerzas ajenas"},
+      {"min":57,"max":60,"resultado":"Una sombra o entidad te acecha desde ahora"},
+      {"min":61,"max":64,"resultado":"El efecto del ritual se vuelve incontrolable"},
+      {"min":65,"max":68,"resultado":"Tus suministros o componentes rituales se arruinan"},
+      {"min":69,"max":72,"resultado":"Quienes presencian el fallo te temen o rechazan"},
+      {"min":73,"max":76,"resultado":"Sufres una maldición menor o presagio funesto"},
+      {"min":77,"max":80,"resultado":"El ritual funciona, pero a un coste terrible"},
+      {"min":81,"max":88,"resultado":"Una abominación es atraída hacia tu ubicación"},
+      {"min":89,"max":96,"resultado":"La corrupción mística arraiga en el lugar"},
+      {"min":97,"max":100,"resultado":"Tira dos veces en esta tabla; ambos efectos ocurren"}
+    ]
+  },
+  {
+    "id": "oraculo-giro-argumental",
+    "origen": "oficial",
+    "categoria": "Combate y Trama",
+    "nombre": "Oráculo 18: Giro argumental destacado",
+    "entradas": [
+      {"min":1,"max":5,"resultado":"Todo era una distracción"},
+      {"min":6,"max":10,"resultado":"Se revela un oscuro secreto"},
+      {"min":11,"max":15,"resultado":"Se cae en una trampa"},
+      {"min":16,"max":20,"resultado":"Una suposición resulta ser falsa"},
+      {"min":21,"max":25,"resultado":"Se revela una alianza secreta"},
+      {"min":26,"max":30,"resultado":"Tus acciones benefician a un enemigo"},
+      {"min":31,"max":35,"resultado":"Alguien regresa inesperadamente"},
+      {"min":36,"max":40,"resultado":"Se revela un enemigo aún más peligroso"},
+      {"min":41,"max":45,"resultado":"Tú y un enemigo compartís un objetivo común"},
+      {"min":46,"max":50,"resultado":"Se revela una identidad verdadera"},
+      {"min":51,"max":55,"resultado":"Eres traicionado por alguien de tu confianza"},
+      {"min":56,"max":60,"resultado":"Llegas demasiado tarde"},
+      {"min":61,"max":65,"resultado":"El verdadero enemigo es revelado"},
+      {"min":66,"max":70,"resultado":"El enemigo gana nuevos aliados"},
+      {"min":71,"max":75,"resultado":"Un nuevo peligro aparece"},
+      {"min":76,"max":80,"resultado":"Alguien o algo desaparece"},
+      {"min":81,"max":85,"resultado":"La verdad de una relación es revelada"},
+      {"min":86,"max":90,"resultado":"Dos situaciones aparentemente no relacionadas están conectadas"},
+      {"min":91,"max":95,"resultado":"Se revelan poderes o capacidades inesperadas"},
+      {"min":96,"max":100,"resultado":"Tira dos veces en esta tabla; ambos giros ocurren"}
+    ]
+  },
+  {
+    "id": "oraculo-nivel-desafio",
+    "origen": "oficial",
+    "categoria": "Combate y Trama",
+    "nombre": "Oráculo 19: Nivel de desafío",
+    "entradas": [
+      {"min":1,"max":20,"resultado":"Problemático"},
+      {"min":21,"max":55,"resultado":"Peligroso"},
+      {"min":56,"max":80,"resultado":"Formidable"},
+      {"min":81,"max":93,"resultado":"Extremo"},
+      {"min":94,"max":100,"resultado":"Épico"}
+    ]
+  }
+]

@@ -16,6 +16,7 @@ import DiceHud from './components/layout/DiceHud.jsx';
 import HojaPersonaje from './components/personaje/HojaPersonaje.jsx';
 import JuramentosList from './components/personaje/JuramentosList.jsx';
 import DiarioSesion from './components/personaje/DiarioSesion.jsx';
+import PanelOraculos from './components/oraculos/PanelOraculos.jsx';
 import { exportarRespaldo, leerArchivoRespaldo } from './utils/jsonBackup.js';
 
 function PlaceholderBloque({ titulo, bloque, descripcion }) {
@@ -121,7 +122,7 @@ function PanelBackupRapido() {
 
 function SeccionPersonaje() {
   const { campanaActiva, personaje } = useGame();
-  const [subVista, setSubVista] = useState('hoja'); // 'hoja' | 'juramentos' | 'diario'
+  const [subVista, setSubVista] = useState('hoja');
 
   const juramentosActivos = (personaje.juramentos || []).filter((j) => !j.completado).length;
 
@@ -215,18 +216,12 @@ function AppShell() {
         <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
           {vistaActiva === 'personaje' && <SeccionPersonaje />}
 
-          {vistaActiva === 'oraculos' && (
-            <PlaceholderBloque
-              titulo="Oráculos de las Tierras del Hierro y Taller D100"
-              bloque="Próximo: Bloque 3"
-              descripcion="Aquí vivirán las 19 tablas oficiales del manual en español, macros compuestas (PNJ, Acción + Tema) y el creador de oráculos propios."
-            />
-          )}
+          {vistaActiva === 'oraculos' && <PanelOraculos />}
 
           {vistaActiva === 'recursos' && (
             <PlaceholderBloque
               titulo="Mazo de Cartas de Recursos"
-              bloque="Bloque 4"
+              bloque="Próximo: Bloque 4"
               descripcion="Biblioteca filtrable de Compañeros, Sendas, Talentos de combate y Rituales, más creador de cartas Homebrew."
             />
           )}
