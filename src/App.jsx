@@ -2,13 +2,11 @@ import React, { useEffect, useState } from 'react';
 import {
   Wifi,
   WifiOff,
-  Download,
-  Upload,
-  CheckCircle2,
-  AlertCircle,
   User,
   Target,
-  BookOpen
+  BookOpen,
+  Compass,
+  Database
 } from 'lucide-react';
 import { GameProvider, useGame } from './context/GameContext.jsx';
 import Navbar from './components/layout/Navbar.jsx';
@@ -18,108 +16,10 @@ import JuramentosList from './components/personaje/JuramentosList.jsx';
 import DiarioSesion from './components/personaje/DiarioSesion.jsx';
 import PanelOraculos from './components/oraculos/PanelOraculos.jsx';
 import MazoRecursos from './components/recursos/MazoRecursos.jsx';
-import { exportarRespaldo, leerArchivoRespaldo } from './utils/jsonBackup.js';
-
-function PlaceholderBloque({ titulo, bloque, descripcion }) {
-  return (
-    <section className="rounded-xl border border-iron-800 bg-iron-900/80 p-6 space-y-2">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-lg font-bold text-parchment">{titulo}</h2>
-        <span className="text-xs px-2.5 py-0.5 rounded bg-iron-800 text-amber-300 border border-iron-700">
-          {bloque}
-        </span>
-      </div>
-      <p className="text-sm text-parchment-muted leading-relaxed">{descripcion}</p>
-    </section>
-  );
-}
-
-function PanelBackupRapido() {
-  const { estado, campanaActiva, importarPaquete } = useGame();
-  const [mensaje, setMensaje] = useState(null);
-
-  const manejarImportar = async (evento) => {
-    const archivo = evento.target.files?.[0];
-    if (!archivo) return;
-    try {
-      const paquete = await leerArchivoRespaldo(archivo);
-      const aviso = importarPaquete(paquete);
-      setMensaje({ tipo: 'ok', texto: aviso });
-    } catch (err) {
-      setMensaje({ tipo: 'error', texto: err.message });
-    } finally {
-      evento.target.value = '';
-    }
-  };
-
-  return (
-    <section className="rounded-xl border border-iron-800 bg-iron-900/80 p-5 space-y-4">
-      <div>
-        <h3 className="text-sm font-bold uppercase tracking-wider text-parchment">
-          Respaldo y Portabilidad (JSON)
-        </h3>
-        <p className="text-xs text-iron-400 mt-1">
-          Tus datos se guardan automáticamente en este navegador. Usa los botones para exportar o
-          restaurar campañas y contenido homebrew.
-        </p>
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => exportarRespaldo(estado, campanaActiva, 'todo')}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-iron-800 hover:bg-iron-700 text-xs font-medium text-parchment border border-iron-700 cursor-pointer"
-        >
-          <Download className="w-3.5 h-3.5 text-ember" />
-          Exportar todo
-        </button>
-        <button
-          type="button"
-          onClick={() => exportarRespaldo(estado, campanaActiva, 'campana')}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-iron-800 hover:bg-iron-700 text-xs font-medium text-parchment border border-iron-700 cursor-pointer"
-        >
-          <Download className="w-3.5 h-3.5 text-ember" />
-          Solo campaña activa
-        </button>
-        <button
-          type="button"
-          onClick={() => exportarRespaldo(estado, campanaActiva, 'homebrew')}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-iron-800 hover:bg-iron-700 text-xs font-medium text-parchment border border-iron-700 cursor-pointer"
-        >
-          <Download className="w-3.5 h-3.5 text-ember" />
-          Solo Homebrew
-        </button>
-        <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-ember/20 hover:bg-ember/30 text-xs font-semibold text-amber-300 border border-ember/40 cursor-pointer">
-          <Upload className="w-3.5 h-3.5" />
-          <span>Importar JSON</span>
-          <input
-            type="file"
-            accept=".json,application/json"
-            onChange={manejarImportar}
-            className="hidden"
-          />
-        </label>
-      </div>
-
-      {mensaje && (
-        <div
-          className={`text-xs rounded-lg px-3 py-2 flex items-center gap-2 border ${
-            mensaje.tipo === 'ok'
-              ? 'bg-moss/15 border-moss/40 text-lime-300'
-              : 'bg-blood/20 border-blood/50 text-red-300'
-          }`}
-        >
-          {mensaje.tipo === 'ok' ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
-          ) : (
-            <AlertCircle className="w-4 h-4 shrink-0" />
-          )}
-          <span>{mensaje.texto}</span>
-        </div>
-      )}
-    </section>
-  );
-}
+import CompendioMovs from './components/movimientos/CompendioMovs.jsx';
+import GestorCombate from './components/combate/GestorCombate.jsx';
+import AtlasVerdades from './components/mundo/AtlasVerdades.jsx';
+import GestorDatos from './components/mundo/GestorDatos.jsx';
 
 function SeccionPersonaje() {
   const { campanaActiva, personaje } = useGame();
@@ -130,7 +30,7 @@ function SeccionPersonaje() {
   const tabs = [
     { id: 'hoja', etiqueta: 'Hoja', icono: User },
     { id: 'juramentos', etiqueta: `Juramentos (${juramentosActivos})`, icono: Target },
-    { id: 'diario', etiqueta: `Diario (${campanaActiva.diario.length})`, icono: BookOpen }
+    { id: 'diario', etiqueta: `Diario (${campanaActiva.diario?.length || 0})`, icono: BookOpen }
   ];
 
   return (
@@ -160,6 +60,43 @@ function SeccionPersonaje() {
       {subVista === 'hoja' && <HojaPersonaje />}
       {subVista === 'juramentos' && <JuramentosList />}
       {subVista === 'diario' && <DiarioSesion />}
+    </div>
+  );
+}
+
+function SeccionMundo() {
+  const [subVista, setSubVista] = useState('atlas');
+
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-iron-900 border border-iron-800">
+        <button
+          type="button"
+          onClick={() => setSubVista('atlas')}
+          className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+            subVista === 'atlas'
+              ? 'bg-ember/20 text-amber-300 border border-ember/40'
+              : 'text-iron-400 hover:text-parchment border border-transparent'
+          }`}
+        >
+          <Compass className="w-3.5 h-3.5" />
+          <span>Atlas y Tus Verdades</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setSubVista('datos')}
+          className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+            subVista === 'datos'
+              ? 'bg-ember/20 text-amber-300 border border-ember/40'
+              : 'text-iron-400 hover:text-parchment border border-transparent'
+          }`}
+        >
+          <Database className="w-3.5 h-3.5" />
+          <span>Datos, Backups y Licencia</span>
+        </button>
+      </div>
+
+      {subVista === 'atlas' ? <AtlasVerdades /> : <GestorDatos />}
     </div>
   );
 }
@@ -213,40 +150,14 @@ function AppShell() {
           </div>
         </header>
 
-        {/* Contenido dinámico según pestaña */}
-        <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+        {/* Contenido dinámico */}
+        <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
           {vistaActiva === 'personaje' && <SeccionPersonaje />}
-
           {vistaActiva === 'oraculos' && <PanelOraculos />}
-
           {vistaActiva === 'recursos' && <MazoRecursos />}
-
-          {vistaActiva === 'movimientos' && (
-            <PlaceholderBloque
-              titulo="Compendio Táctico de Movimientos"
-              bloque="Próximo: Bloque 5"
-              descripcion="Los 34 movimientos en 6 categorías con buscador rápido, etiquetas de Iniciativa/Progreso y aclaraciones desplegables."
-            />
-          )}
-
-          {vistaActiva === 'combate' && (
-            <PlaceholderBloque
-              titulo="Bestiario y Gestor de Combate"
-              bloque="Próximo: Bloque 5"
-              descripcion="Rastreador de oponentes activos, contadores de daño, control de Iniciativa y botón rápido de Terminar la lucha."
-            />
-          )}
-
-          {vistaActiva === 'mundo' && (
-            <div className="space-y-6">
-              <PlaceholderBloque
-                titulo="Atlas de las Tierras del Hierro y Tus Verdades"
-                bloque="Próximo: Bloque 5"
-                descripcion="Las 9 regiones y las 11 categorías interactivas de Tus verdades."
-              />
-              <PanelBackupRapido />
-            </div>
-          )}
+          {vistaActiva === 'movimientos' && <CompendioMovs />}
+          {vistaActiva === 'combate' && <GestorCombate />}
+          {vistaActiva === 'mundo' && <SeccionMundo />}
         </main>
       </div>
 

@@ -1,0 +1,168 @@
+{
+  "regiones": [
+    {
+      "id": "reg-islas-escudo",
+      "nombre": "Las Islas del Escudo",
+      "impresiones": ["Acantilados salpicados de nieve", "Olas y corrientes traicioneras", "Restos de pecios naufragados", "Asaltantes marítimos al acecho", "Vientos muy fuertes"],
+      "descripcion": "Largo cordón de islas paralelo a la Costa Quebrada, dominado por páramos sin árboles, cascadas y tormentas constantes. Sus escasas comunidades de pescadores se aferran a ensenadas rocosas.",
+      "busquedaEjemplo": "El espectro de una doncella se te aparece en la proa de tu barco; te ofrece guiarte a través de la tormenta a salvo... por un precio. ¿Qué te pide?"
+    },
+    {
+      "id": "reg-costa-quebrada",
+      "nombre": "La Costa Quebrada",
+      "impresiones": ["Estrechos fiordos", "Asentamientos entre rocas", "Barcos mercantes de velas vivas", "Tambores de guerra piratas", "Serpientes marinas en las profundidades"],
+      "descripcion": "Región costera de colosales fiordos y acantilados nevados. En el centro de cada asentamiento, una pila de cantos rodados con runas conmemora a cada alma perdida en el mar.",
+      "busquedaEjemplo": "Un barco que partió de un asentamiento costero aparece varado y vacío en la orilla. Transportaba algo de gran importancia que ahora se ha perdido. ¿Por qué juras recuperarlo?"
+    },
+    {
+      "id": "reg-bosques-primigenios",
+      "nombre": "Los Bosques Primigenios",
+      "impresiones": ["Bosques vírgenes milenarios", "Dosel tupido en sombras", "Nieblas persistentes y lluvia constante", "Elfos siempre vigilantes", "Gruñidos más allá de la bruma"],
+      "descripcion": "Vasta extensión de árboles ancestrales, musgo colgante y tierra húmeda. La mayoría evita adentrarse aquí: es el territorio de los primeros nacidos, bestias y abominaciones.",
+      "busquedaEjemplo": "Un habitante del Hierro se ha aliado con fuerzas malignas del corazón de los Bosques y encabeza ataques contra otros asentamientos. ¿Quién es y cómo lo detendrás?"
+    },
+    {
+      "id": "reg-tierras-anegadas",
+      "nombre": "Las Tierras Anegadas",
+      "impresiones": ["Pantanos fétidos", "Árboles muertos por agua salada", "Fuegos fatuos engañosos", "Redes fluviales lentas", "Criaturas bajo la superficie"],
+      "descripcion": "Región baja de ciénagas, turberas y ríos lentos. Sus resistentes habitantes viven en casas sobre pilares y excavan la turba en busca de hierro del pantano.",
+      "busquedaEjemplo": "La crecida de las aguas amenaza con inundar un asentamiento. Hay pocas barcas para escapar y algo hambriento aguarda bajo el agua."
+    },
+    {
+      "id": "reg-refugio",
+      "nombre": "El Refugio",
+      "impresiones": ["Suaves colinas y riscos", "Verdes landas", "Asentamientos fortificados", "Ríos anchos con barqueros cautelosos", "Inviernos largos y duros"],
+      "descripcion": "Donde los primeros colonos creyeron hallar un nuevo comienzo. Hoy las cosechas escasean, los asaltantes saquean la región y las empalizadas de madera apenas contienen los peligros nocturnos.",
+      "busquedaEjemplo": "Alguien gobierna con crueldad y tiranía un asentamiento. ¿Cuál es tu vínculo con esa comunidad y qué harás para derrocarlo?"
+    },
+    {
+      "id": "reg-interior",
+      "nombre": "El Interior",
+      "impresiones": ["Bosques densos en terreno escarpado", "Campamentos de cazadores", "Bestias hambrientas al acecho", "Hordas de varús aullando", "Silencio repentino e inquietante"],
+      "descripcion": "Región elevada de colinas boscosas y nieves profundas. Sus comunidades aisladas sirven de aprovisionamiento para cazadores y tramperos que mantienen la oscuridad a raya con sus hogueras.",
+      "busquedaEjemplo": "Un grupo de habitantes se ha visto obligado a abandonar su asentamiento mientras llega el invierno. ¿Salvarás su antiguo hogar o convencerás a otra comunidad de acogerlos?"
+    },
+    {
+      "id": "reg-colinas-tempestad",
+      "nombre": "Las Colinas de la Tempestad",
+      "impresiones": ["Viento aullante constante", "Campamentos nómadas en mesetas", "Asentamientos mineros con humo negro", "Gigantes precavidos", "Mamuts pastando"],
+      "descripcion": "Tierras altas barridas por vientos gélidos que, según dicen, susurran en invierno los nombres de quienes morirán. Hogar de pastores nómadas y minas de hierro que comercian hacia el sur.",
+      "busquedaEjemplo": "Descubres una rica veta de hierro y plata sin reclamar. ¿Qué peligros debes superar y qué fuerza te disputa el derecho de explotación?"
+    },
+    {
+      "id": "reg-montanas-velos",
+      "nombre": "Las Montañas de los Velos",
+      "impresiones": ["Cumbres gigantescas entre brumas", "Montículos funerarios de piedra", "Nevadas eternas", "Senderos inseguros", "Wyvernas volando en círculo"],
+      "descripcion": "Enormes picos que marcan la frontera norte de las tierras conocidas. Pequeñas comunidades mineras buscan hierro y plata aquí, pero deben bajar al sur antes de que llegue la larga noche invernal.",
+      "busquedaEjemplo": "El invierno está al caer y no hay noticias de una comunidad minera que debió descender de las laderas hace semanas. El tiempo se agota."
+    },
+    {
+      "id": "reg-yermos-devastacion",
+      "nombre": "Los Yermos de la Devastación",
+      "impresiones": ["Inmensos espacios de hielo quebrado", "Calma inquietante", "Frío que cala los huesos", "Grietas profundas hacia la oscuridad", "Abominaciones bajo el hielo"],
+      "descripcion": "Más allá de los Velos se extiende una llanura infinita de hielo cortante. Nadie vive aquí y los pocos que regresaron hablan de cosas que se mueven bajo la superficie congelada.",
+      "busquedaEjemplo": "Un viajero regresó con las manos congeladas y una historia increíble que nadie cree... excepto tú. ¿Qué te contó y por qué vas a comprobarlo?"
+    }
+  ],
+  "verdades": [
+    {
+      "id": "verdad-viejo-mundo",
+      "categoria": "El Viejo Mundo",
+      "opciones": [
+        { "letra": "A", "titulo": "La invasión de los Skulde", "texto": "Los clanes bárbaros de los Skulde invadieron el Viejo Mundo. Quienes lograron escapar zarparon en cualquier nave capaz de flotar hasta arribar a las Tierras del Hierro.", "busqueda": "La sangre Skulde corre por tus venas y un destacamento suyo acaba de desembarcar. ¿A quién debes lealtad?" },
+        { "letra": "B", "titulo": "La epidemia", "texto": "Una plaga letal barrió el Viejo Mundo. Los barcos partieron cargados de refugiados; muchos fueron arrojados al mar al menor síntoma. Algunos temen que las almas dejadas atrás nos maldigan.", "busqueda": "Un asentamiento sufre una plaga que no mata a sus víctimas: las cambia. Has jurado hallar una cura." },
+        { "letra": "C", "titulo": "Un mundo agotado", "texto": "El Viejo Mundo era estéril y superpoblado, desgarrado por reyes patéticos. Nos encomendamos al mar buscando un nuevo comienzo en las Tierras del Hierro.", "busqueda": "Tras décadas sin noticias, un barco solitario del Viejo Mundo encalla en las Islas del Escudo. Al oír su nombre, juras averiguar qué pasó con sus pasajeros." }
+      ]
+    },
+    {
+      "id": "verdad-hierro",
+      "categoria": "Hierro",
+      "opciones": [
+        { "letra": "A", "titulo": "Hierro negro de las estrellas", "texto": "Las montañas son ricas en hierro, pero el más preciado es el hierro negro caído del cielo, que se cree forjado en las estrellas.", "busqueda": "Una caravana cargada con hierro negro desapareció camino al sur. ¿Por qué debes encontrarla?" },
+        { "letra": "B", "titulo": "Un pueblo hecho de hierro", "texto": "El clima es tan implacable que una de las primeras colonas dijo: «Hay que estar hecha de hierro para vivir aquí». Así nació el nombre de nuestra patria.", "busqueda": "Las nevadas aíslan una aldea con poca comida. ¿Qué harás para que sobrevivan al invierno?" },
+        { "letra": "C", "titulo": "Los pilares de metal", "texto": "Repartidos por la tierra hay enigmáticos pilares grises de metal liso, tan antiguos como el mundo. Algunos los veneran y otros juran sobre ellos.", "busqueda": "Uno de los antiguos pilares ha comenzado a vibrar y emitir un calor antinatural. Juraste descubrir por qué." }
+      ]
+    },
+    {
+      "id": "verdad-legados",
+      "categoria": "Legados",
+      "opciones": [
+        { "letra": "A", "titulo": "Somos los primeros humanos", "texto": "Ningún humano pisó estas tierras antes que nosotros; solo los primeros nacidos vivían aquí.", "busqueda": "Encuentras ruinas claramente construidas por manos humanas que contradicen toda la historia conocida." },
+        { "letra": "B", "titulo": "Otros vinieron antes y desaparecieron", "texto": "Hace siglos hubo asentamientos humanos aquí, pero todos cayeron en el olvido dejando solo túmulos y fortificaciones rotas.", "busqueda": "Una expedición abrió un túmulo antiguo y despertó aquello que acabó con los primeros colonos." },
+        { "letra": "C", "titulo": "Los descendientes salvajes", "texto": "Los antiguos colonos nunca se fueron del todo: sus descendientes viven aislados en las regiones más inhóspitas y nos ven como invasores.", "busqueda": "Un grupo de estos descendientes ha capturado a alguien cercano a ti." }
+      ]
+    },
+    {
+      "id": "verdad-comunidades",
+      "categoria": "Comunidades",
+      "opciones": [
+        { "letra": "A", "titulo": "Círculos independientes", "texto": "Las aldeas son pequeños círculos aislados que sobreviven por sí mismos y desconfían de los forasteros.", "busqueda": "Dos círculos vecinos están al borde de una guerra sangrienta por una disputa de fronteras." },
+        { "letra": "B", "titulo": "Rutas comerciales precarias", "texto": "El comercio de hierro, grano y ganado une a las comunidades a través de caminos peligrosos vigilados por escoltas.", "busqueda": "Una ruta comercial vital ha quedado cortada por una amenaza desconocida." },
+        { "letra": "C", "titulo": "Pactos de clanes", "texto": "Algunas comunidades se agrupan en clanes extensos que comparten defensas y leyes comunes.", "busqueda": "El pacto de un gran clan se tambalea tras el asesinato de su emisario." }
+      ]
+    },
+    {
+      "id": "verdad-lideres",
+      "categoria": "Líderes",
+      "opciones": [
+        { "letra": "A", "titulo": "Supervisores elegidos", "texto": "Cada comunidad elige a un supervisor o consejo que gobierna mientras conserve la confianza de su gente.", "busqueda": "El supervisor de un asentamiento oculta una traición para mantenerse en el poder." },
+        { "letra": "B", "titulo": "Caudillos ambiciosos", "texto": "Señores de la guerra ambiciosos dominan varios asentamientos mediante la fuerza y el tributo.", "busqueda": "Un caudillo exige un tributo imposible a una aldea con la que tienes un vínculo." },
+        { "letra": "C", "titulo": "Ancianos y guardianes de juramentos", "texto": "El respeto recae en los ancianos y en quienes han cumplido grandes juramentos por el Hierro.", "busqueda": "Un anciano respetado te pide que investigues una profecía antes de su muerte." }
+      ]
+    },
+    {
+      "id": "verdad-defensas",
+      "categoria": "Defensas",
+      "opciones": [
+        { "letra": "A", "titulo": "Milicias de aldeanos", "texto": "No existen ejércitos profesionales; cuando llega el peligro, todos empuñan lanzas y escudos.", "busqueda": "Debes entrenar y organizar a una aldea pacífica antes de que lleguen los saqueadores." },
+        { "letra": "B", "titulo": "Guardianes juramentados", "texto": "Ciertas órdenes o guardias locales juran proteger las empalizadas y los caminos a cambio de sustento.", "busqueda": "Los guardianes de una fortaleza han desertado misteriosamente." },
+        { "letra": "C", "titulo": "Mercenarios y bandas armadas", "texto": "Quien puede pagar en hierro o grano contrata guerreros errantes para defender sus tierras.", "busqueda": "Una compañía mercenaria se ha vuelto contra la comunidad que la contrató." }
+      ]
+    },
+    {
+      "id": "verdad-artes-misticas",
+      "categoria": "Artes místicas",
+      "opciones": [
+        { "letra": "A", "titulo": "Magia rara y temida", "texto": "Los místicos son escasos y suelen vivir apartados; la gente común teme que sus rituales atraigan la oscuridad.", "busqueda": "Una aldea pretende ejecutar a un inocente acusado de practicar artes oscuras." },
+        { "letra": "B", "titulo": "Tradición respetada", "texto": "Cada comunidad valora a sus adivinos, sanadores rúnicos y chamanes como guías espirituales.", "busqueda": "El místico de una comunidad ha perdido el control de un ritual protector." },
+        { "letra": "C", "titulo": "Poder en auge y corruptor", "texto": "La magia está despertando con fuerza en las Tierras del Hierro, seduciendo a los ambiciosos con promesas peligrosas.", "busqueda": "Un artefacto místico ha caído en manos de alguien dispuesto a usarlo para conquistar el Refugio." }
+      ]
+    },
+    {
+      "id": "verdad-religion",
+      "categoria": "Religión",
+      "opciones": [
+        { "letra": "A", "titulo": "Los dioses nos abandonaron", "texto": "Muchos creen que los antiguos dioses quedaron atrás en el Viejo Mundo y ya no escuchan nuestras plegarias.", "busqueda": "Un predicador afirma haber escuchado de nuevo la voz de un dios antiguo en las montañas." },
+        { "letra": "B", "titulo": "Dioses antiguos y exigentes", "texto": "Se rinde culto a dioses de la tormenta, el hierro y el mar mediante ofrendas, juramentos y sacrificios.", "busqueda": "Un santuario sagrado ha sido profanado y los presagios anuncian la ira divina." },
+        { "letra": "C", "titulo": "Espíritus de la tierra y ancestros", "texto": "La fe se centra en honrar a los antepasados y apaciguar a los espíritus que habitan bosques, ríos y piedras.", "busqueda": "Los espíritus de un valle se han vuelto hostiles tras la tala de un bosque sagrado." }
+      ]
+    },
+    {
+      "id": "verdad-primeros-nacidos",
+      "categoria": "Los primeros nacidos",
+      "opciones": [
+        { "letra": "A", "titulo": "En retirada y ocultos", "texto": "Elfos, gigantes y varús rara vez se dejan ver; muchos humanos los consideran casi leyendas.", "busqueda": "Un primer nacido herido aparece en tu puerta pidiendo ayuda contra un enemigo común." },
+        { "letra": "B", "titulo": "Paz tensa y comercio limitado", "texto": "Existen pactos frágiles y trueques esporádicos en las fronteras, pero cualquier chispa puede desatar hostilidades.", "busqueda": "Un enviado élfico fue asesinado en tierras humanas y debes hallar al culpable antes de que estalle la guerra." },
+        { "letra": "C", "titulo": "Guerra abierta por la tierra", "texto": "Los primeros nacidos nos ven como una plaga y atacan nuestros asentamientos sin tregua.", "busqueda": "Una alianza de varús y trolls marcha hacia un asentamiento indefenso." }
+      ]
+    },
+    {
+      "id": "verdad-bestias",
+      "categoria": "Bestias",
+      "opciones": [
+        { "letra": "A", "titulo": "Escasas y confinadas", "texto": "Las bestias monstruosas viven solo en las regiones más remotas y rara vez se acercan a las aldeas.", "busqueda": "Una wyverna ha descendido inusualmente al sur y aterroriza los valles." },
+        { "letra": "B", "titulo": "Peligro constante en los caminos", "texto": "Cualquier viaje largo conlleva el riesgo real de cruzarse con depredadores colosales.", "busqueda": "Has jurado dar caza a una bestia ancestral que bloquea el paso hacia las minas." },
+        { "letra": "C", "titulo": "Veneradas y temidas", "texto": "Algunas bestias son vistas como avatares de la naturaleza a los que se dejan ofrendas para apaciguarlas.", "busqueda": "Alguien ha matado a una bestia sagrada y el equilibrio de la región se ha roto." }
+      ]
+    },
+    {
+      "id": "verdad-abominaciones",
+      "categoria": "Abominaciones",
+      "opciones": [
+        { "letra": "A", "titulo": "Susurros junto al fuego", "texto": "Los no muertos y horrores sobrenaturales son tan raros que la mayoría duda de su existencia hasta ver uno.", "busqueda": "Los muertos de un cementerio local han comenzado a levantarse cada noche sin luna." },
+        { "letra": "B", "titulo": "La noche les pertenece", "texto": "Todos saben que fuera de las empalizadas, tras el ocaso, merodean ahogados, fantasmas y aparecidos.", "busqueda": "Un Aparecido del Hierro persigue a una familia por un juramento roto hace dos generaciones." },
+        { "letra": "C", "titulo": "Una oscuridad creciente", "texto": "Una corrupción sobrenatural se extiende desde los Yermos de la Devastación multiplicando las abominaciones.", "busqueda": "Debes viajar al norte para descubrir el origen de la plaga de gélidos que avanza sobre los Velos." }
+      ]
+    }
+  ]
+}
