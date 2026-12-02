@@ -1,8 +1,21 @@
 import React, { useEffect, useState } from 'react';
-import { Wifi, WifiOff, Download, Upload, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  Wifi,
+  WifiOff,
+  Download,
+  Upload,
+  CheckCircle2,
+  AlertCircle,
+  User,
+  Target,
+  BookOpen
+} from 'lucide-react';
 import { GameProvider, useGame } from './context/GameContext.jsx';
 import Navbar from './components/layout/Navbar.jsx';
 import DiceHud from './components/layout/DiceHud.jsx';
+import HojaPersonaje from './components/personaje/HojaPersonaje.jsx';
+import JuramentosList from './components/personaje/JuramentosList.jsx';
+import DiarioSesion from './components/personaje/DiarioSesion.jsx';
 import { exportarRespaldo, leerArchivoRespaldo } from './utils/jsonBackup.js';
 
 function PlaceholderBloque({ titulo, bloque, descripcion }) {
@@ -77,7 +90,12 @@ function PanelBackupRapido() {
         <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-ember/20 hover:bg-ember/30 text-xs font-semibold text-amber-300 border border-ember/40 cursor-pointer">
           <Upload className="w-3.5 h-3.5" />
           <span>Importar JSON</span>
-          <input type="file" accept=".json,application/json" onChange={manejarImportar} className="hidden" />
+          <input
+            type="file"
+            accept=".json,application/json"
+            onChange={manejarImportar}
+            className="hidden"
+          />
         </label>
       </div>
 
@@ -98,6 +116,49 @@ function PanelBackupRapido() {
         </div>
       )}
     </section>
+  );
+}
+
+function SeccionPersonaje() {
+  const { campanaActiva, personaje } = useGame();
+  const [subVista, setSubVista] = useState('hoja'); // 'hoja' | 'juramentos' | 'diario'
+
+  const juramentosActivos = (personaje.juramentos || []).filter((j) => !j.completado).length;
+
+  const tabs = [
+    { id: 'hoja', etiqueta: 'Hoja', icono: User },
+    { id: 'juramentos', etiqueta: `Juramentos (${juramentosActivos})`, icono: Target },
+    { id: 'diario', etiqueta: `Diario (${campanaActiva.diario.length})`, icono: BookOpen }
+  ];
+
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-iron-900 border border-iron-800">
+        {tabs.map((tab) => {
+          const Icono = tab.icono;
+          const activa = subVista === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setSubVista(tab.id)}
+              className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                activa
+                  ? 'bg-ember/20 text-amber-300 border border-ember/40'
+                  : 'text-iron-400 hover:text-parchment border border-transparent'
+              }`}
+            >
+              <Icono className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{tab.etiqueta}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {subVista === 'hoja' && <HojaPersonaje />}
+      {subVista === 'juramentos' && <JuramentosList />}
+      {subVista === 'diario' && <DiarioSesion />}
+    </div>
   );
 }
 
@@ -133,7 +194,8 @@ function AppShell() {
               {campanaActiva.nombre}
             </h2>
             <p className="text-xs text-iron-400 truncate">
-              {personaje.nombre} · Entradas en diario: {campanaActiva.diario.length}
+              {personaje.nombre} · XP disponible:{' '}
+              {Math.max(0, (personaje.xpGanada ?? 0) - (personaje.xpGastada ?? 0))}
             </p>
           </div>
 
@@ -151,18 +213,12 @@ function AppShell() {
 
         {/* Contenido dinámico según pestaña */}
         <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
-          {vistaActiva === 'personaje' && (
-            <PlaceholderBloque
-              titulo="Hoja de Personaje, Juramentos y Diario"
-              bloque="Próximo: Bloque 2"
-              descripcion="El núcleo de estado y el HUD de dados ya están activos. Prueba abrir el cajón de «Dados» abajo, lanzar tiradas, modificar tu Impulso y comprobar que los cambios se conservan al recargar la página."
-            />
-          )}
+          {vistaActiva === 'personaje' && <SeccionPersonaje />}
 
           {vistaActiva === 'oraculos' && (
             <PlaceholderBloque
               titulo="Oráculos de las Tierras del Hierro y Taller D100"
-              bloque="Bloque 3"
+              bloque="Próximo: Bloque 3"
               descripcion="Aquí vivirán las 19 tablas oficiales del manual en español, macros compuestas (PNJ, Acción + Tema) y el creador de oráculos propios."
             />
           )}
