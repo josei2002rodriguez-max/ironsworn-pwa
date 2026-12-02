@@ -17,6 +17,7 @@ import HojaPersonaje from './components/personaje/HojaPersonaje.jsx';
 import JuramentosList from './components/personaje/JuramentosList.jsx';
 import DiarioSesion from './components/personaje/DiarioSesion.jsx';
 import PanelOraculos from './components/oraculos/PanelOraculos.jsx';
+import MazoRecursos from './components/recursos/MazoRecursos.jsx';
 import { exportarRespaldo, leerArchivoRespaldo } from './utils/jsonBackup.js';
 
 function PlaceholderBloque({ titulo, bloque, descripcion }) {
@@ -218,18 +219,12 @@ function AppShell() {
 
           {vistaActiva === 'oraculos' && <PanelOraculos />}
 
-          {vistaActiva === 'recursos' && (
-            <PlaceholderBloque
-              titulo="Mazo de Cartas de Recursos"
-              bloque="Próximo: Bloque 4"
-              descripcion="Biblioteca filtrable de Compañeros, Sendas, Talentos de combate y Rituales, más creador de cartas Homebrew."
-            />
-          )}
+          {vistaActiva === 'recursos' && <MazoRecursos />}
 
           {vistaActiva === 'movimientos' && (
             <PlaceholderBloque
               titulo="Compendio Táctico de Movimientos"
-              bloque="Bloque 5"
+              bloque="Próximo: Bloque 5"
               descripcion="Los 34 movimientos en 6 categorías con buscador rápido, etiquetas de Iniciativa/Progreso y aclaraciones desplegables."
             />
           )}
@@ -237,7 +232,7 @@ function AppShell() {
           {vistaActiva === 'combate' && (
             <PlaceholderBloque
               titulo="Bestiario y Gestor de Combate"
-              bloque="Bloque 5"
+              bloque="Próximo: Bloque 5"
               descripcion="Rastreador de oponentes activos, contadores de daño, control de Iniciativa y botón rápido de Terminar la lucha."
             />
           )}
@@ -246,7 +241,7 @@ function AppShell() {
             <div className="space-y-6">
               <PlaceholderBloque
                 titulo="Atlas de las Tierras del Hierro y Tus Verdades"
-                bloque="Bloque 5"
+                bloque="Próximo: Bloque 5"
                 descripcion="Las 9 regiones y las 11 categorías interactivas de Tus verdades."
               />
               <PanelBackupRapido />

@@ -1,0 +1,450 @@
+[
+  {
+    "id": "companero-halcon",
+    "origen": "oficial",
+    "tipo": "Compañero",
+    "nombre": "Halcón",
+    "requisito": "Tu halcón puede ayudarte mientras esté en el cielo.",
+    "tieneSalud": true,
+    "saludMax": 3,
+    "capacidades": [
+      { "activa": false, "texto": "Oteador: Al Viajar, suma +1. Al Reabastecerte usando el apoyo de tu halcón, suma +1." },
+      { "activa": false, "texto": "Feroz: Al Crear una ventaja +filo usando tu halcón para acosar y distraer a tus enemigos, suma +1. En caso de éxito (total o parcial), ganas +1 de impulso." },
+      { "activa": false, "texto": "Alerta: Al Afrontar el peligro +mente para detectar una amenaza de cerca o al Entrar en liza +mente si te emboscan, suma +1." }
+    ]
+  },
+  {
+    "id": "companero-sabueso",
+    "origen": "oficial",
+    "tipo": "Compañero",
+    "nombre": "Sabueso",
+    "requisito": "Tu sabueso es un rastreador leal y un guardián feroz.",
+    "tieneSalud": true,
+    "saludMax": 4,
+    "capacidades": [
+      { "activa": false, "texto": "Olfato agudo: Al Reunir información usando el olfato de tu sabueso para rastrear una presa o detectar peligros ocultos, suma +1 y ganas +1 de impulso en caso de éxito." },
+      { "activa": false, "texto": "Feroz: Cuando Golpeas o Contratacas junto a tu sabueso, suma +1. Si infliges daño, puedes añadir +1 de daño." },
+      { "activa": false, "texto": "Leal: Cuando Soportas el estrés en compañía de tu sabueso, suma +1." }
+    ]
+  },
+  {
+    "id": "companero-caballo",
+    "origen": "oficial",
+    "tipo": "Compañero",
+    "nombre": "Caballo",
+    "requisito": "Tu montura soporta los rigores de las Tierras del Hierro.",
+    "tieneSalud": true,
+    "saludMax": 5,
+    "capacidades": [
+      { "activa": false, "texto": "Veloz: Al Afrontar el peligro +filo usando la velocidad de tu caballo para huir o superar un obstáculo, suma +1 y ganas +1 de impulso en caso de éxito." },
+      { "activa": false, "texto": "Intrépido: Al Entrar en liza o Golpear cargando a lomos de tu caballo, suma +1. Con un éxito total al Golpear, infliges +1 de daño." },
+      { "activa": false, "texto": "Incansable: Al Viajar, puedes impulsar a tu montura para sumar +1. En caso de éxito parcial, puedes perder -1 de salud del caballo en lugar de -1 de suministros." }
+    ]
+  },
+  {
+    "id": "companero-cuervo",
+    "origen": "oficial",
+    "tipo": "Compañero",
+    "nombre": "Cuervo",
+    "requisito": "Tu cuervo es astuto y está atento a los presagios.",
+    "tieneSalud": true,
+    "saludMax": 2,
+    "capacidades": [
+      { "activa": false, "texto": "Ladino: Al Crear una ventaja +sombra usando tu cuervo para distraer, engañar o robar un objeto pequeño, suma +1 y ganas +1 de impulso en caso de éxito." },
+      { "activa": false, "texto": "Vigilante: Al Acampar, tu cuervo monta guardia. Suma +1 a tu tirada de Acampar." },
+      { "activa": false, "texto": "Familiar: Cuando realizas un ritual, tu cuervo te asiste; suma +1 a la tirada." }
+    ]
+  },
+  {
+    "id": "companero-buho",
+    "origen": "oficial",
+    "tipo": "Compañero",
+    "nombre": "Búho",
+    "requisito": "Tu búho caza en silencio bajo el manto de la noche.",
+    "tieneSalud": true,
+    "saludMax": 3,
+    "capacidades": [
+      { "activa": false, "texto": "Nocturno: Al Afrontar el peligro o Crear una ventaja en la oscuridad con ayuda de tu búho, suma +1." },
+      { "activa": false, "texto": "Sabio: Al Reunir información observando el entorno desde las alturas o buscando señales ocultas, suma +1." },
+      { "activa": false, "texto": "Silencioso: Al Reabastecerte en la naturaleza dejando que tu búho cace por la noche, suma +1 y ganas +1 de impulso en caso de éxito." }
+    ]
+  },
+  {
+    "id": "companero-espiritu-afin",
+    "origen": "oficial",
+    "tipo": "Compañero",
+    "nombre": "Espíritu afín",
+    "requisito": "Un alma ligada a ti que camina entre los mundos.",
+    "tieneSalud": true,
+    "saludMax": 4,
+    "capacidades": [
+      { "activa": false, "texto": "Consejero: Al Reunir información consultando a tu espíritu afín sobre misterios o el pasado de un lugar, suma +1 y ganas +1 de impulso en caso de éxito." },
+      { "activa": false, "texto": "Protector: Cuando te enfrentas a fuerzas sobrenaturales o Soportas el estrés ante un horror, suma +1." },
+      { "activa": false, "texto": "Vengativo: Cuando combates contra abominaciones, puedes ordenar a tu espíritu que ataque; suma +1 al Golpear o Contratacar." }
+    ]
+  },
+  {
+    "id": "senda-azote-bestias",
+    "origen": "oficial",
+    "tipo": "Senda",
+    "nombre": "Azote de las bestias",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Tanto al Reunir información para rastrear a una bestia o una abominación como al Crear una ventaja cuando te preparas para luchar contra ellas, suma +1. En caso de éxito (total o parcial), ganas +1 de impulso." },
+      { "activa": false, "texto": "Al Jurar por el Hierro que acabarás con una bestia o una abominación, puedes volver a tirar de nuevo (uno o más dados). Al Cumplir tu juramento y registrar la experiencia, ganas 1 punto de experiencia adicional." },
+      { "activa": false, "texto": "Cuando acabas con una bestia o abominación (al menos formidable), toma un trofeo y elige: Potenciar un ritual (repetir dados una vez) o Demostrar tu valía (repetir dados al Pasar tiempo en una comunidad)." }
+    ]
+  },
+  {
+    "id": "senda-cuentacuentos",
+    "origen": "oficial",
+    "tipo": "Senda",
+    "nombre": "Cuentacuentos",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Si al Crear una ventaja, Persuadir o Forjar un vínculo usas una canción, poema o cuento para inspirar o influir, relata a grandes rasgos tu historia. A continuación, suma +1. En caso de éxito (total o parcial), ganas +1 de impulso." },
+      { "activa": false, "texto": "Al Acampar, si eliges la opción de relajarte, puedes compartir una historia con tus aliados o crear una nueva si nadie te acompaña. Ganas +1 de entereza o +1 de impulso, y cada aliado que elija relajarse también." },
+      { "activa": false, "texto": "Al Pasar tiempo en una comunidad con la que tienes un vínculo, suma +2 (en vez de +1)." }
+    ]
+  },
+  {
+    "id": "senda-herborista",
+    "origen": "oficial",
+    "tipo": "Senda",
+    "nombre": "Herborista",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Al intentar Curar usando remedios herbales, suma +1. Si obtienes un éxito parcial, puedes elegir perder -1 de suministros para ganar +1 de salud adicional." },
+      { "activa": false, "texto": "Al Acampar en la naturaleza, si eliges recuperarte, suma +1 de salud adicional a tu recuperación o a la de un aliado." },
+      { "activa": false, "texto": "Al Reabastecerte buscando hierbas medicinales, suma +1. En caso de éxito total, además de los suministros, ganas +1 de impulso." }
+    ]
+  },
+  {
+    "id": "senda-explorador",
+    "origen": "oficial",
+    "tipo": "Senda",
+    "nombre": "Explorador",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Al Viajar, suma +1. Si obtienes un éxito total y eliges forzar la marcha, ganas +2 de impulso (en vez de +1)." },
+      { "activa": false, "texto": "Al Acampar, puedes elegir la opción de prepararte incluso con un fallo (pero sigues pagando el precio del fallo)." },
+      { "activa": false, "texto": "Al Alcanzar tu destino, si obtienes un éxito total o parcial, ganas +1 de impulso adicional." }
+    ]
+  },
+  {
+    "id": "senda-ritualista",
+    "origen": "oficial",
+    "tipo": "Senda",
+    "nombre": "Ritualista",
+    "requisito": "Requiere Forjar un vínculo con un anciano místico y Cumplir un juramento a su servicio.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Cuando realizas un ritual, puedes perder -1 de suministros para usar ingredientes y ofrendas especiales; suma +1 a tu tirada y ganas +1 de impulso en caso de éxito." },
+      { "activa": false, "texto": "Al Reunir información o Afrontar el peligro ante fenómenos mágicos o sobrenaturales, suma +1." },
+      { "activa": false, "texto": "Cuando sufres un fallo en un ritual, puedes elegir Soportar el estrés (2 de estrés) para contener el revés místico en lugar de sufrir consecuencias peores." }
+    ]
+  },
+  {
+    "id": "senda-cicatrices-guerra",
+    "origen": "oficial",
+    "tipo": "Senda",
+    "nombre": "Cicatrices de guerra",
+    "requisito": "Requiere tener marcada la debilidad Mutilado.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Tu lesión te ha endurecido. Cuando Soportas el daño o Afrontas la muerte, suma +1. En caso de éxito total, ganas +1 de impulso." },
+      { "activa": false, "texto": "Al Persuadir +hierro intimidando con tus cicatrices y tu reputación de superviviente, suma +1." },
+      { "activa": false, "texto": "Al Entrar en liza +corazón enfrentándote sin miedo a un rival formidable o superior, suma +1 y ganas +1 de impulso en caso de éxito." }
+    ]
+  },
+  {
+    "id": "senda-vasallaje",
+    "origen": "oficial",
+    "tipo": "Senda",
+    "nombre": "Vasallaje",
+    "requisito": "Requiere tener un vínculo con una figura de poder o una facción.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Cuando Juras por el Hierro al servicio de tu líder o facción, suma +1. Al Cumplir tu juramento, marca +1 de experiencia adicional." },
+      { "activa": false, "texto": "Al Persuadir invocando la autoridad o el estandarte de tu líder, suma +1." },
+      { "activa": false, "texto": "Al Pasar tiempo en una comunidad leal a tu facción, puedes elegir una opción adicional con un éxito." }
+    ]
+  },
+  {
+    "id": "senda-errante",
+    "origen": "oficial",
+    "tipo": "Senda",
+    "nombre": "Errante",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Al Viajar a través de terreno hostil o desconocido, si obtienes un éxito parcial puedes elegir perder -1 de impulso en lugar de -1 de suministros." },
+      { "activa": false, "texto": "Al Reabastecerte en tierras salvajes, suma +1. Con un éxito total, ganas +1 de impulso." },
+      { "activa": false, "texto": "Al Acampar, si tiras +suministros y sacas menos que tu +mente, puedes usar +mente en su lugar." }
+    ]
+  },
+  {
+    "id": "senda-sombra",
+    "origen": "oficial",
+    "tipo": "Senda",
+    "nombre": "Infiltrador",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Al Afrontar el peligro o Crear una ventaja usando el sigilo, el disfraz o el engaño (+sombra), suma +1." },
+      { "activa": false, "texto": "Al Entrar en liza +sombra tendiendo una emboscada o golpeando sin ser visto, suma +1 y ganas +1 de impulso en caso de éxito." },
+      { "activa": false, "texto": "Cuando obtienes un éxito total al Persuadir +sombra engañando a alguien, ganas +1 de impulso adicional." }
+    ]
+  },
+  {
+    "id": "senda-vestir-hierro",
+    "origen": "oficial",
+    "tipo": "Senda",
+    "nombre": "Vestir el hierro",
+    "requisito": "Requiere vestir armadura de hierro (si es pesada, marca Sobrecargado).",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Cuando vistes armadura y Soportas el daño en combate, suma +1. Si obtienes un éxito total, ganas +1 de impulso." },
+      { "activa": false, "texto": "Si vistes armadura pesada (marca Sobrecargado), al Contratacar +hierro suma +1 y con un éxito total infliges +1 de daño." },
+      { "activa": false, "texto": "Cuando Afrontas el peligro +hierro resistiendo un impacto físico o una carga brutal gracias a tu armadura, suma +1." }
+    ]
+  },
+  {
+    "id": "talento-maestria-escudo",
+    "origen": "oficial",
+    "tipo": "Talento de combate",
+    "nombre": "Maestría con el escudo",
+    "requisito": "Requiere empuñar un escudo.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Al Afrontar el peligro usando tu escudo como protección, suma +1. Si obtienes un éxito total al Contratacar cuerpo a cuerpo, ganas +1 de impulso." },
+      { "activa": false, "texto": "Cuando decoras tu escudo con un emblema de especial significado, descríbelo. Desde entonces, siempre que Soportes el estrés frente a un oponente terrible, suma +1. En caso de éxito, ganas +1 de impulso." },
+      { "activa": false, "texto": "Cuando debas Soportar el daño durante una lucha, puedes sacrificar tu escudo e ignorar todo el daño (queda destruido). Una vez por combate, al hacerlo también tomas la iniciativa." }
+    ]
+  },
+  {
+    "id": "talento-arquero",
+    "origen": "oficial",
+    "tipo": "Talento de combate",
+    "nombre": "Arquero",
+    "requisito": "Requiere empuñar un arco.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Al Crear una ventaja apuntando con calma o buscando una línea de tiro despejada, suma +1. Con un éxito total, ganas +1 de impulso adicional." },
+      { "activa": false, "texto": "Al Golpear +filo a distancia, puedes elegir perder -1 de suministros (lluvia de flechas) para sumar +1 e infligir +1 de daño en caso de éxito." },
+      { "activa": false, "texto": "Al Contratacar +filo disparando contra un enemigo que carga hacia ti, suma +1." }
+    ]
+  },
+  {
+    "id": "talento-duelista",
+    "origen": "oficial",
+    "tipo": "Talento de combate",
+    "nombre": "Duelista",
+    "requisito": "Requiere empuñar un arma cuerpo a cuerpo de una mano.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Al Trazar el círculo, suma +1. En combate uno contra uno, cuando Golpeas o Contratacas, ganas +1 de impulso con un éxito total." },
+      { "activa": false, "texto": "Al Crear una ventaja realizando una finta o leyendo la guardia de tu rival, suma +1." },
+      { "activa": false, "texto": "Una vez por combate, cuando obtienes un éxito parcial al Contratacar contra un único rival, puedes perder -2 de impulso para convertirlo en un éxito total." }
+    ]
+  },
+  {
+    "id": "talento-berserker",
+    "origen": "oficial",
+    "tipo": "Talento de combate",
+    "nombre": "Bersérker",
+    "requisito": "Requiere luchar cuerpo a cuerpo con furia desatada.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Al Golpear o Contratacar cuerpo a cuerpo, puedes decidir luchar sin protegerte: infliges +1 de daño con un éxito, pero debes Soportar el daño (1 de daño)." },
+      { "activa": false, "texto": "Cuando tu salud es 2 o menos, suma +1 al Golpear +hierro y al Soportar el daño." },
+      { "activa": false, "texto": "Al Cambiar las tornas desatando tu rabia, suma +2 (en vez de +1) y ganas +2 de impulso en caso de éxito." }
+    ]
+  },
+  {
+    "id": "talento-lancero",
+    "origen": "oficial",
+    "tipo": "Talento de combate",
+    "nombre": "Lancero",
+    "requisito": "Requiere empuñar una lanza.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Al Golpear +hierro aprovechando el alcance de tu lanza para mantener a raya al rival, suma +1." },
+      { "activa": false, "texto": "Al Entrar en liza arrojando tu lanza o plantándola frente a una carga, tira +filo o +hierro y suma +1. Con un éxito total, infliges daño inmediatamente." },
+      { "activa": false, "texto": "Al Contratacar +hierro contra un oponente que intenta acortar distancias, infliges +1 de daño con un éxito." }
+    ]
+  },
+  {
+    "id": "talento-espadachin",
+    "origen": "oficial",
+    "tipo": "Talento de combate",
+    "nombre": "Espadachín",
+    "requisito": "Requiere empuñar una espada.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Al Golpear o Contratacar +hierro con tu espada, suma +1 si tienes al menos +1 de impulso." },
+      { "activa": false, "texto": "Cuando obtienes un éxito total al Afrontar el peligro parando un golpe con tu espada, ganas +1 de impulso adicional y tomas la iniciativa." },
+      { "activa": false, "texto": "Al Terminar la lucha con un tajo decisivo de tu espada, puedes volver a tirar uno de los dados de desafío una vez por combate." }
+    ]
+  },
+  {
+    "id": "talento-asesino",
+    "origen": "oficial",
+    "tipo": "Talento de combate",
+    "nombre": "Asesino",
+    "requisito": "Requiere empuñar una daga o arma ligera ocultable.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Al Golpear desde las sombras o contra un objetivo desprevenido, tira +sombra y suma +1. Con un éxito, infliges +2 de daño." },
+      { "activa": false, "texto": "Al Crear una ventaja +sombra para colocarte en el ángulo muerto de tu enemigo, suma +1 y ganas +1 de impulso en caso de éxito." },
+      { "activa": false, "texto": "Cuando haces daño con una hoja envenenada (pierdes -1 de suministros al prepararla), infliges +1 de daño adicional en tus siguientes dos ataques exitosos." }
+    ]
+  },
+  {
+    "id": "talento-luchador",
+    "origen": "oficial",
+    "tipo": "Talento de combate",
+    "nombre": "Luchador",
+    "requisito": "Requiere luchar desarmado o con armas improvisadas.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Tus golpes sin armas o con objetos improvisados infligen 2 de daño (en lugar de 1). Al Crear una ventaja +hierro apresando o derribando, suma +1." },
+      { "activa": false, "texto": "Al Contratacar +hierro en distancia corta para desarmar o inmovilizar a tu oponente, suma +1." },
+      { "activa": false, "texto": "Al Trazar el círculo y elegir el alarde «Soltar el hierro», ganas +2 de impulso adicional." }
+    ]
+  },
+  {
+    "id": "ritual-comunion",
+    "origen": "oficial",
+    "tipo": "Ritual",
+    "nombre": "Comunión",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Cuando rodeas con velas los restos mortales de una criatura inteligente recientemente fallecida e invocas su espíritu, tira +corazón (+1 si tienes un vínculo). Con éxito total, el espíritu aparece y puedes conversar unos minutos (+1 a movimientos). Con éxito parcial, se muestra turbado y debes Soportar el estrés (1 de estrés)." },
+      { "activa": false, "texto": "Como arriba, pero también puedes entrar en comunión con quienes llevan muertos hace mucho tiempo." },
+      { "activa": false, "texto": "Cuando realizas este ritual, suma +1. En caso de éxito (total o parcial), ganas +1 de impulso." }
+    ]
+  },
+  {
+    "id": "ritual-escudrinar",
+    "origen": "oficial",
+    "tipo": "Ritual",
+    "nombre": "Escudriñar",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Cuando miras en las llamas, el agua quieta o las runas para observar a una persona o lugar lejano, tira +sombra. Con éxito total, tienes una visión clara y puedes Reunir información +sombra (+1). Con éxito parcial, la visión es turbia o inquietante; Soportar el estrés (1 de estrés)." },
+      { "activa": false, "texto": "Puedes escudriñar eventos del pasado reciente ocurridos en el lugar donde te encuentras." },
+      { "activa": false, "texto": "Cuando realizas este ritual, suma +1. En caso de éxito (total o parcial), ganas +1 de impulso." }
+    ]
+  },
+  {
+    "id": "ritual-vinculo-salvaje",
+    "origen": "oficial",
+    "tipo": "Ritual",
+    "nombre": "Vínculo salvaje",
+    "requisito": "Requiere vestir la piel o llevar un trofeo de una bestia.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Cuando te envuelves en la piel de un animal y bailas alrededor del fuego para adoptar sus instintos, tira +corazón. Con éxito total, ganas +1 a tus movimientos físicos relacionados con esa bestia hasta que acampes. Con éxito parcial, también debes Soportar el estrés (1 de estrés)." },
+      { "activa": false, "texto": "Mientras el ritual está activo, los animales de esa especie no te atacarán a menos que los provoques y puedes comunicarte con ellos de forma rudimentaria." },
+      { "activa": false, "texto": "Cuando realizas este ritual, suma +1. En caso de éxito (total o parcial), ganas +1 de impulso." }
+    ]
+  },
+  {
+    "id": "ritual-invocar",
+    "origen": "oficial",
+    "tipo": "Ritual",
+    "nombre": "Invocar",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Cuando absorbes la energía mística de tu entorno (fuego, tormenta, tierra o sombras), tira +mente. Con éxito total, acumulas +2 de esencia (máx. 6) que puedes gastar 1 a 1 para sumar +1 a otro ritual o Crear una ventaja. Con éxito parcial, acumulas +1 de esencia y Soportas el estrés (1 de estrés)." },
+      { "activa": false, "texto": "Puedes gastar 2 puntos de esencia para liberar un estallido elemental al Golpear o Afrontar el peligro (+2 a la tirada)." },
+      { "activa": false, "texto": "Cuando realizas este ritual, suma +1. En caso de éxito (total o parcial), ganas +1 de impulso." }
+    ]
+  },
+  {
+    "id": "ritual-despertar",
+    "origen": "oficial",
+    "tipo": "Ritual",
+    "nombre": "Despertar",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Cuando trazas runas sobre un cadáver reciente para devolverle una chispa de vida antinatural, tira +corazón. Con éxito total, el ser despierta como un sirviente temporal (salud 3) que obedece tus órdenes sencillas. Con éxito parcial, exige un tributo o resulta aterrador; Soportar el estrés (2 de estrés)." },
+      { "activa": false, "texto": "Cuando combates junto al ser que has despertado, suma +1 al Golpear o Crear una ventaja." },
+      { "activa": false, "texto": "Cuando realizas este ritual, suma +1. En caso de éxito (total o parcial), ganas +1 de impulso." }
+    ]
+  },
+  {
+    "id": "ritual-atadura",
+    "origen": "oficial",
+    "tipo": "Ritual",
+    "nombre": "Atadura",
+    "requisito": "Requiere un objeto o fragmento ligado a tu objetivo.",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Cuando atas una efigie o talismán para proteger o entorpecer a un objetivo, tira +mente. Con éxito total, la atadura surte efecto y suma +1 a tu próximo movimiento contra o en favor de ese objetivo. Con éxito parcial, el efecto es débil o efímero; pierdes -1 de impulso." },
+      { "activa": false, "texto": "Puedes usar la atadura para rastrear al objetivo a cualquier distancia; suma +1 al Viajar o Reunir información para hallarlo." },
+      { "activa": false, "texto": "Cuando realizas este ritual, suma +1. En caso de éxito (total o parcial), ganas +1 de impulso." }
+    ]
+  },
+  {
+    "id": "ritual-caminante-sombras",
+    "origen": "oficial",
+    "tipo": "Ritual",
+    "nombre": "Caminante de sombras",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Cuando te fundes con la penumbra para ocultarte de ojos mortales, tira +sombra. Con éxito total, te vuelves prácticamente invisible mientras permanezcas en sombras y ganas +2 de impulso. Con éxito parcial, logras ocultarte, pero el frío de las sombras te consume; Soportar el estrés (1 de estrés)." },
+      { "activa": false, "texto": "Mientras el velo de sombras te cubre, suma +1 al Afrontar el peligro +sombra o al Entrar en liza +sombra." },
+      { "activa": false, "texto": "Cuando realizas este ritual, suma +1. En caso de éxito (total o parcial), ganas +1 de impulso." }
+    ]
+  },
+  {
+    "id": "ritual-presagio",
+    "origen": "oficial",
+    "tipo": "Ritual",
+    "nombre": "Presagio",
+    "requisito": "",
+    "tieneSalud": false,
+    "saludMax": 0,
+    "capacidades": [
+      { "activa": true, "texto": "Cuando arrojas huesos, piedras rúnicas o lees el vuelo de las aves para vislumbrar el porvenir, tira +mente. Con éxito total, obtienes una señal clara sobre un peligro u oportunidad próxima y ganas +2 de impulso. Con éxito parcial, el presagio es ambiguo; ganas +1 de impulso." },
+      { "activa": false, "texto": "Una vez tras realizar este ritual, puedes volver a tirar un dado de desafío en una tirada relacionada con tu visión." },
+      { "activa": false, "texto": "Cuando realizas este ritual, suma +1. En caso de éxito (total o parcial), ganas +1 de impulso." }
+    ]
+  }
+]
