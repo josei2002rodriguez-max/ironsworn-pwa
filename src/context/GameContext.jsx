@@ -62,7 +62,8 @@ function crearEstadoInicial() {
     homebrew: {
       oraculos: [],
       recursos: [],
-      movimientos: []
+      movimientos: [],
+      pnjs: []
     }
   };
 }
@@ -75,7 +76,15 @@ function cargarEstadoGuardado() {
     if (!parsed || !Array.isArray(parsed.campanas) || parsed.campanas.length === 0) {
       return crearEstadoInicial();
     }
-    return parsed;
+    return {
+      ...parsed,
+      homebrew: {
+        oraculos: parsed.homebrew?.oraculos || [],
+        recursos: parsed.homebrew?.recursos || [],
+        movimientos: parsed.homebrew?.movimientos || [],
+        pnjs: parsed.homebrew?.pnjs || []
+      }
+    };
   } catch {
     return crearEstadoInicial();
   }
@@ -107,7 +116,6 @@ export function GameProvider({ children }) {
     [personaje.debilidades]
   );
 
-  // Actualiza la campaña activa mediante una función transformadora
   const actualizarCampanaActiva = (updater) => {
     setEstado((prev) => ({
       ...prev,
@@ -117,7 +125,6 @@ export function GameProvider({ children }) {
     }));
   };
 
-  // Actualiza el personaje de la campaña activa
   const actualizarPersonaje = (updater) => {
     actualizarCampanaActiva((campana) => ({
       ...campana,
@@ -125,7 +132,6 @@ export function GameProvider({ children }) {
     }));
   };
 
-  // Ajusta Salud, Entereza o Suministros (0 a 5), respetando bloqueos de condiciones
   const ajustarMedidor = (campo, delta) => {
     actualizarPersonaje((pj) => {
       const bloqueos = {
@@ -141,7 +147,6 @@ export function GameProvider({ children }) {
     });
   };
 
-  // Ajusta el Impulso respetando el mínimo (-6) y el máximo dinámico según debilidades
   const ajustarImpulso = (delta) => {
     actualizarPersonaje((pj) => {
       const { max } = calcularLimitesImpulso(pj.debilidades);
@@ -150,7 +155,6 @@ export function GameProvider({ children }) {
     });
   };
 
-  // Restablece el impulso al valor inicial (por ejemplo, tras aprovechar el impulso)
   const restablecerImpulso = () => {
     actualizarPersonaje((pj) => {
       const { inicial } = calcularLimitesImpulso(pj.debilidades);
@@ -158,7 +162,6 @@ export function GameProvider({ children }) {
     });
   };
 
-  // Alterna una debilidad y ajusta el impulso actual si excede el nuevo máximo
   const alternarDebilidad = (clave) => {
     actualizarPersonaje((pj) => {
       const nuevasDebilidades = {
@@ -174,7 +177,6 @@ export function GameProvider({ children }) {
     });
   };
 
-  // Agrega una entrada al diario de sesión de la campaña activa
   const agregarEntradaDiario = ({ tipo = 'nota', titulo = '', texto = '' }) => {
     if (!texto.trim() && !titulo.trim()) return;
     const entrada = {
@@ -190,7 +192,6 @@ export function GameProvider({ children }) {
     }));
   };
 
-  // Registra una tirada en el historial de sesión (máximo 20 recientes)
   const registrarTirada = (tirada) => {
     setHistorialTiradas((prev) => [tirada, ...prev].slice(0, 20));
   };
@@ -201,7 +202,6 @@ export function GameProvider({ children }) {
     );
   };
 
-  // Gestión de campañas múltiples
   const crearNuevaCampana = (nombre) => {
     const nueva = crearCampanaInicial(nombre || 'Nueva Crónica');
     setEstado((prev) => ({
@@ -215,15 +215,18 @@ export function GameProvider({ children }) {
     setEstado((prev) => ({ ...prev, campanaActivaId: id }));
   };
 
-  // Actualización del taller Homebrew (oráculos, recursos, movimientos)
   const actualizarHomebrew = (updater) => {
     setEstado((prev) => ({
       ...prev,
-      homebrew: updater(prev.homebrew)
+      homebrew: updater({
+        oraculos: prev.homebrew?.oraculos || [],
+        recursos: prev.homebrew?.recursos || [],
+        movimientos: prev.homebrew?.movimientos || [],
+        pnjs: prev.homebrew?.pnjs || []
+      })
     }));
   };
 
-  // Importación modular desde jsonBackup.js
   const importarPaquete = (paquete) => {
     if (paquete.tipo === 'todo') {
       setEstado(paquete.datos);
@@ -244,18 +247,19 @@ export function GameProvider({ children }) {
     }
 
     if (paquete.tipo === 'homebrew') {
-      const { oraculos = [], recursos = [], movimientos = [] } = paquete.datos;
+      const { oraculos = [], recursos = [], movimientos = [], pnjs = [] } = paquete.datos;
       setEstado((prev) => {
-        const fusionar = (actuales, nuevos) => {
+        const fusionar = (actuales = [], nuevos = []) => {
           const ids = new Set(actuales.map((item) => item.id));
           return [...actuales, ...nuevos.filter((item) => !ids.has(item.id))];
         };
         return {
           ...prev,
           homebrew: {
-            oraculos: fusionar(prev.homebrew.oraculos, oraculos),
-            recursos: fusionar(prev.homebrew.recursos, recursos),
-            movimientos: fusionar(prev.homebrew.movimientos, movimientos)
+            oraculos: fusionar(prev.homebrew?.oraculos, oraculos),
+            recursos: fusionar(prev.homebrew?.recursos, recursos),
+            movimientos: fusionar(prev.homebrew?.movimientos, movimientos),
+            pnjs: fusionar(prev.homebrew?.pnjs, pnjs)
           }
         };
       });

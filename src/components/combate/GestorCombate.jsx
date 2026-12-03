@@ -10,15 +10,20 @@ import {
   Search,
   Sparkles,
   CheckCircle2,
-  Users
+  Users,
+  Copy,
+  BookPlus,
+  UserPlus
 } from 'lucide-react';
 import bestiarioOficial from '../../data/bestiario.json';
 import { useGame } from '../../context/GameContext.jsx';
 import { ContadorProgreso, RANGOS_DESAFIO } from '../personaje/JuramentosList.jsx';
 import { ejecutarTiradaProgreso, ETIQUETAS_RESULTADO } from '../../utils/diceEngine.js';
+import CreadorPnj from './CreadorPnj.jsx';
 
 const CATEGORIAS_BESTIARIO = [
   'Todas',
+  'Mis PNJ (Homebrew)',
   'El pueblo del Hierro',
   'Los primeros nacidos',
   'Animales',
@@ -44,8 +49,10 @@ const SIGUIENTE_RANGO = {
 
 export default function GestorCombate() {
   const {
+    estado,
     campanaActiva,
     actualizarCampanaActiva,
+    actualizarHomebrew,
     registrarTirada,
     agregarEntradaDiario
   } = useGame();
@@ -58,6 +65,13 @@ export default function GestorCombate() {
   const [catBestiario, setCatBestiario] = useState('Todas');
   const [busquedaBestiario, setBusquedaBestiario] = useState('');
   const [resultadosLucha, setResultadosLucha] = useState({});
+  const [mostrarCreador, setMostrarCreador] = useState(false);
+  const [pnjAClonar, setPnjAClonar] = useState(null);
+
+  const todosLosPnj = useMemo(
+    () => [...(estado.homebrew?.pnjs || []), ...bestiarioOficial],
+    [estado.homebrew?.pnjs]
+  );
 
   const actualizarCombate = (updater) => {
     actualizarCampanaActiva((c) => ({
@@ -142,18 +156,68 @@ export default function GestorCombate() {
     eliminarEnemigo(enemigo.id);
   };
 
+  const guardarPnjHomebrew = (nuevoPnj) => {
+    actualizarHomebrew((hb) => ({
+      ...hb,
+      pnjs: [nuevoPnj, ...(hb.pnjs || [])]
+    }));
+    setMostrarCreador(false);
+    setPnjAClonar(null);
+    setSubVista('bestiario');
+  };
+
+  const eliminarPnjHomebrew = (id) => {
+    actualizarHomebrew((hb) => ({
+      ...hb,
+      pnjs: (hb.pnjs || []).filter((p) => p.id !== id)
+    }));
+  };
+
+  const iniciarClonado = (pnj) => {
+    setPnjAClonar(pnj);
+    setMostrarCreador(true);
+    setSubVista('bestiario');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const enviarPnjAlDiario = (pnj) => {
+    const infoRango = RANGOS_DESAFIO[pnj.rango] || RANGOS_DESAFIO.peligroso;
+    agregarEntradaDiario({
+      tipo: 'nota',
+      titulo: `PNJ: ${pnj.nombre}${pnj.rol ? ` (${pnj.rol})` : ''} — ${infoRango.nombre}`,
+      texto: [
+        pnj.descripcion,
+        pnj.rasgos ? `Rasgos: ${pnj.rasgos}` : '',
+        pnj.motivaciones ? `Motivaciones: ${pnj.motivaciones}` : '',
+        pnj.tacticas ? `Tácticas: ${pnj.tacticas}` : ''
+      ]
+        .filter(Boolean)
+        .join('\n')
+    });
+  };
+
   const bestiarioFiltrado = useMemo(() => {
     const q = busquedaBestiario.trim().toLowerCase();
-    return bestiarioOficial.filter((b) => {
-      if (catBestiario !== 'Todas' && b.categoria !== catBestiario) return false;
+    return todosLosPnj.filter((b) => {
+      if (catBestiario === 'Mis PNJ (Homebrew)' && b.origen !== 'homebrew') return false;
+      if (
+        catBestiario !== 'Todas' &&
+        catBestiario !== 'Mis PNJ (Homebrew)' &&
+        b.categoria !== catBestiario
+      ) {
+        return false;
+      }
       if (!q) return true;
       return (
         b.nombre.toLowerCase().includes(q) ||
-        b.rasgos.toLowerCase().includes(q) ||
-        b.tacticas.toLowerCase().includes(q)
+        (b.rol || '').toLowerCase().includes(q) ||
+        (b.descripcion || '').toLowerCase().includes(q) ||
+        (b.rasgos || '').toLowerCase().includes(q) ||
+        (b.motivaciones || '').toLowerCase().includes(q) ||
+        (b.tacticas || '').toLowerCase().includes(q)
       );
     });
-  }, [catBestiario, busquedaBestiario]);
+  }, [todosLosPnj, catBestiario, busquedaBestiario]);
 
   return (
     <div className="space-y-5">
@@ -207,7 +271,7 @@ export default function GestorCombate() {
         </div>
       </section>
 
-      {/* Sub-pestañas: Combate Activo vs Bestiario */}
+      {/* Sub-pestañas: Combate Activo vs Bestiario y PNJ */}
       <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-iron-900 border border-iron-800">
         <button
           type="button"
@@ -231,14 +295,13 @@ export default function GestorCombate() {
           }`}
         >
           <Skull className="w-3.5 h-3.5" />
-          <span>Bestiario ({bestiarioOficial.length})</span>
+          <span>PNJ y Bestiario ({todosLosPnj.length})</span>
         </button>
       </div>
 
       {/* Vista: Combate Activo */}
       {subVista === 'activo' ? (
         <div className="space-y-4">
-          {/* Añadir oponente rápido */}
           <form
             onSubmit={manejarCrearCustom}
             className="rounded-xl border border-iron-800 bg-iron-900/80 p-4 flex flex-wrap gap-2"
@@ -247,7 +310,7 @@ export default function GestorCombate() {
               type="text"
               value={nombreCustom}
               onChange={(e) => setNombreCustom(e.target.value)}
-              placeholder="Añadir oponente o grupo (ej: Banda de saqueadores)..."
+              placeholder="Añadir oponente rápido (ej: Banda de saqueadores)..."
               className="flex-1 min-w-[200px] rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-xs sm:text-sm text-parchment focus:outline-none focus:border-ember"
             />
             <select
@@ -270,12 +333,11 @@ export default function GestorCombate() {
             </button>
           </form>
 
-          {/* Enemigos en escena */}
           {(combate.enemigos || []).length === 0 ? (
             <div className="rounded-xl border border-dashed border-iron-800 bg-iron-900/40 p-8 text-center space-y-2">
               <p className="text-sm text-parchment-muted">No hay enemigos activos en combate.</p>
               <p className="text-xs text-iron-500">
-                Añade un oponente arriba o elige una criatura desde la pestaña Bestiario.
+                Añade un oponente arriba o elige uno desde la pestaña PNJ y Bestiario.
               </p>
             </div>
           ) : (
@@ -301,9 +363,7 @@ export default function GestorCombate() {
                           </span>
                         </div>
                         <h3 className="text-base font-bold text-parchment">{ene.nombre}</h3>
-                        {ene.notas && (
-                          <p className="text-xs text-iron-400">{ene.notas}</p>
-                        )}
+                        {ene.notas && <p className="text-xs text-iron-400">{ene.notas}</p>}
                       </div>
 
                       <button
@@ -318,7 +378,6 @@ export default function GestorCombate() {
 
                     <ContadorProgreso marcas={ene.marcas} />
 
-                    {/* Botones rápidos de infligir daño */}
                     <div className="flex flex-wrap items-center gap-2 pt-1">
                       <button
                         type="button"
@@ -362,7 +421,6 @@ export default function GestorCombate() {
                       </button>
                     </div>
 
-                    {/* Resultado de Terminar la lucha */}
                     {tirada && (
                       <div
                         className={`rounded-lg bg-iron-950 border p-3 space-y-2 ${
@@ -418,8 +476,36 @@ export default function GestorCombate() {
           )}
         </div>
       ) : (
-        /* Vista: Bestiario */
+        /* Vista: PNJ del manual y Creador */
         <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-iron-400">
+              Los 28 PNJ y criaturas del Capítulo 5 más tus creaciones propias.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setPnjAClonar(null);
+                setMostrarCreador((v) => !v);
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ember hover:bg-amber-600 text-iron-950 font-bold text-xs cursor-pointer"
+            >
+              <UserPlus className="w-4 h-4" />
+              <span>{mostrarCreador ? 'Cerrar creador' : 'Crear PNJ'}</span>
+            </button>
+          </div>
+
+          {mostrarCreador && (
+            <CreadorPnj
+              pnjInicial={pnjAClonar}
+              onGuardar={guardarPnjHomebrew}
+              onCancelar={() => {
+                setMostrarCreador(false);
+                setPnjAClonar(null);
+              }}
+            />
+          )}
+
           <div className="space-y-2">
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-iron-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -427,7 +513,7 @@ export default function GestorCombate() {
                 type="text"
                 value={busquedaBestiario}
                 onChange={(e) => setBusquedaBestiario(e.target.value)}
-                placeholder="Buscar criatura, rasgo o táctica..."
+                placeholder="Buscar PNJ, criatura, rasgo, motivación o táctica..."
                 className="w-full rounded-lg bg-iron-900 border border-iron-800 pl-8 pr-3 py-2 text-xs text-parchment focus:outline-none focus:border-ember"
               />
             </div>
@@ -450,10 +536,10 @@ export default function GestorCombate() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {bestiarioFiltrado.map((criatura) => {
-              const infoRango = RANGOS_DESAFIO[criatura.rango];
-              const dano = DANO_POR_RANGO[criatura.rango];
+              const infoRango = RANGOS_DESAFIO[criatura.rango] || RANGOS_DESAFIO.peligroso;
+              const dano = DANO_POR_RANGO[criatura.rango] || 2;
               const puedeGrupo =
                 criatura.rango === 'problematico' || criatura.rango === 'peligroso';
 
@@ -464,21 +550,54 @@ export default function GestorCombate() {
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[10px] uppercase tracking-wider text-iron-400">
-                        {criatura.categoria}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[10px] uppercase tracking-wider text-iron-400">
+                          {criatura.categoria}
+                        </span>
+                        {criatura.origen === 'homebrew' && (
+                          <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-ember/20 text-amber-300 border border-ember/40">
+                            Homebrew
+                          </span>
+                        )}
+                      </div>
                       <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-iron-800 text-amber-300 border border-iron-700">
                         {infoRango.nombre} · Daño {dano}
                       </span>
                     </div>
-                    <h4 className="text-sm font-bold text-parchment">{criatura.nombre}</h4>
-                    <p className="text-xs text-parchment-muted">{criatura.rasgos}</p>
-                    <p className="text-[11px] text-iron-400">
-                      <strong className="text-iron-300">Tácticas:</strong> {criatura.tacticas}
-                    </p>
+
+                    <h4 className="text-sm sm:text-base font-bold text-parchment">
+                      {criatura.nombre}
+                      {criatura.rol && (
+                        <span className="text-xs font-normal text-amber-300/90">
+                          {' '}
+                          · {criatura.rol}
+                        </span>
+                      )}
+                    </h4>
+
+                    {criatura.descripcion && (
+                      <p className="text-xs text-parchment-muted italic leading-relaxed">
+                        {criatura.descripcion}
+                      </p>
+                    )}
+
+                    <div className="space-y-1 text-[11px] text-iron-400 pt-1">
+                      <p>
+                        <strong className="text-iron-300">Rasgos:</strong> {criatura.rasgos}
+                      </p>
+                      {criatura.motivaciones && (
+                        <p>
+                          <strong className="text-iron-300">Motivaciones:</strong>{' '}
+                          {criatura.motivaciones}
+                        </p>
+                      )}
+                      <p>
+                        <strong className="text-iron-300">Tácticas:</strong> {criatura.tacticas}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-iron-800/80">
                     <button
                       type="button"
                       onClick={() =>
@@ -488,10 +607,10 @@ export default function GestorCombate() {
                           notas: criatura.tacticas
                         })
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ember/20 hover:bg-ember/30 text-amber-300 border border-ember/40 text-xs font-bold cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-ember/20 hover:bg-ember/30 text-amber-300 border border-ember/40 text-xs font-bold cursor-pointer"
                     >
                       <Swords className="w-3.5 h-3.5" />
-                      <span>Añadir al combate</span>
+                      <span>Combate</span>
                     </button>
 
                     {puedeGrupo && (
@@ -504,11 +623,40 @@ export default function GestorCombate() {
                             notas: criatura.tacticas
                           })
                         }
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-iron-800 hover:bg-iron-700 text-xs text-parchment-muted hover:text-parchment border border-iron-700 cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg bg-iron-800 hover:bg-iron-700 text-xs text-parchment-muted hover:text-parchment border border-iron-700 cursor-pointer"
                         title="Combina 3 a 5 enemigos subiendo el rango en +1"
                       >
                         <Users className="w-3.5 h-3.5" />
-                        <span>Grupo (+1 rango)</span>
+                        <span>Grupo</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => iniciarClonado(criatura)}
+                      className="p-1.5 rounded-lg bg-iron-800 hover:bg-iron-700 text-iron-400 hover:text-parchment border border-iron-700 cursor-pointer"
+                      title="Clonar y personalizar este PNJ"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => enviarPnjAlDiario(criatura)}
+                      className="p-1.5 rounded-lg bg-iron-800 hover:bg-iron-700 text-iron-400 hover:text-ember border border-iron-700 cursor-pointer"
+                      title="Enviar ficha al diario de sesión"
+                    >
+                      <BookPlus className="w-3.5 h-3.5" />
+                    </button>
+
+                    {criatura.origen === 'homebrew' && (
+                      <button
+                        type="button"
+                        onClick={() => eliminarPnjHomebrew(criatura.id)}
+                        className="p-1.5 rounded-lg text-iron-500 hover:text-red-400 hover:bg-iron-800 ml-auto cursor-pointer"
+                        title="Eliminar PNJ Homebrew"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     )}
                   </div>
