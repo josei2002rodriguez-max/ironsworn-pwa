@@ -6,7 +6,8 @@ import {
   Target,
   BookOpen,
   Compass,
-  Database
+  Database,
+  Download
 } from 'lucide-react';
 import { GameProvider, useGame } from './context/GameContext.jsx';
 import Navbar from './components/layout/Navbar.jsx';
@@ -105,17 +106,48 @@ function AppShell() {
   const { campanaActiva, personaje } = useGame();
   const [vistaActiva, setVistaActiva] = useState('personaje');
   const [online, setOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
+  const [promptInstalacion, setPromptInstalacion] = useState(null);
+  const [appInstalada, setAppInstalada] = useState(false);
 
   useEffect(() => {
     const on = () => setOnline(true);
     const off = () => setOnline(false);
     window.addEventListener('online', on);
     window.addEventListener('offline', off);
+
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+      setAppInstalada(true);
+    }
+
+    const capturarPrompt = (evento) => {
+      evento.preventDefault();
+      setPromptInstalacion(evento);
+    };
+
+    const marcarInstalada = () => {
+      setAppInstalada(true);
+      setPromptInstalacion(null);
+    };
+
+    window.addEventListener('beforeinstallprompt', capturarPrompt);
+    window.addEventListener('appinstalled', marcarInstalada);
+
     return () => {
       window.removeEventListener('online', on);
       window.removeEventListener('offline', off);
+      window.removeEventListener('beforeinstallprompt', capturarPrompt);
+      window.removeEventListener('appinstalled', marcarInstalada);
     };
   }, []);
+
+  const manejarInstalar = async () => {
+    if (!promptInstalacion) return;
+    promptInstalacion.prompt();
+    const { outcome } = await promptInstalacion.userChoice;
+    if (outcome === 'accepted') {
+      setPromptInstalacion(null);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-iron-950 text-parchment flex flex-col md:flex-row">
@@ -138,15 +170,28 @@ function AppShell() {
             </p>
           </div>
 
-          <div
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border shrink-0 ${
-              online
-                ? 'bg-moss/15 border-moss/40 text-lime-300'
-                : 'bg-ember/15 border-ember/40 text-amber-300'
-            }`}
-          >
-            {online ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
-            <span>{online ? 'En línea' : 'Offline'}</span>
+          <div className="flex items-center gap-2 shrink-0">
+            {promptInstalacion && !appInstalada && (
+              <button
+                type="button"
+                onClick={manejarInstalar}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-ember hover:bg-amber-600 text-iron-950 transition-colors cursor-pointer"
+              >
+                <Download className="w-3 h-3" />
+                <span>Instalar App</span>
+              </button>
+            )}
+
+            <div
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border ${
+                online
+                  ? 'bg-moss/15 border-moss/40 text-lime-300'
+                  : 'bg-ember/15 border-ember/40 text-amber-300'
+              }`}
+            >
+              {online ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
+              <span>{online ? 'En línea' : 'Offline'}</span>
+            </div>
           </div>
         </header>
 
