@@ -13,7 +13,9 @@ import {
   Users,
   Copy,
   BookPlus,
-  UserPlus
+  UserPlus,
+  UserCheck,
+  X
 } from 'lucide-react';
 import bestiarioOficial from '../../data/bestiario.json';
 import { useGame } from '../../context/GameContext.jsx';
@@ -57,9 +59,15 @@ export default function GestorCombate() {
     agregarEntradaDiario
   } = useGame();
 
-  const combate = campanaActiva.combate || { iniciativa: true, enemigos: [] };
+  const combate = campanaActiva.combate || {
+    iniciativa: true,
+    enemigos: [],
+    aliadosActivos: []
+  };
+  const aliadosGuardados = campanaActiva.aliados || [];
+  const aliadosActivos = combate.aliadosActivos || [];
 
-  const [subVista, setSubVista] = useState('activo'); // 'activo' | 'bestiario'
+  const [subVista, setSubVista] = useState('activo');
   const [nombreCustom, setNombreCustom] = useState('');
   const [rangoCustom, setRangoCustom] = useState('peligroso');
   const [catBestiario, setCatBestiario] = useState('Todas');
@@ -73,15 +81,58 @@ export default function GestorCombate() {
     [estado.homebrew?.pnjs]
   );
 
+  const mapaAliados = useMemo(() => {
+    const mapa = {};
+    aliadosGuardados.forEach((a) => {
+      mapa[a.id] = a;
+    });
+    return mapa;
+  }, [aliadosGuardados]);
+
+  const aliadosDisponibles = useMemo(() => {
+    const idsEnCombate = new Set(aliadosActivos.map((a) => a.id));
+    return aliadosGuardados.filter((a) => !idsEnCombate.has(a.id));
+  }, [aliadosGuardados, aliadosActivos]);
+
   const actualizarCombate = (updater) => {
     actualizarCampanaActiva((c) => ({
       ...c,
-      combate: updater(c.combate || { iniciativa: true, enemigos: [] })
+      combate: updater(
+        c.combate || { iniciativa: true, enemigos: [], aliadosActivos: [] }
+      )
     }));
   };
 
   const alternarIniciativa = (valor) => {
     actualizarCombate((cb) => ({ ...cb, iniciativa: valor }));
+  };
+
+  const sumarAliadoAlCombate = (aliadoId) => {
+    if (!aliadoId) return;
+    actualizarCombate((cb) => {
+      const lista = cb.aliadosActivos || [];
+      if (lista.some((a) => a.id === aliadoId)) return cb;
+      return {
+        ...cb,
+        aliadosActivos: [...lista, { id: aliadoId, iniciativa: true }]
+      };
+    });
+  };
+
+  const quitarAliadoDelCombate = (aliadoId) => {
+    actualizarCombate((cb) => ({
+      ...cb,
+      aliadosActivos: (cb.aliadosActivos || []).filter((a) => a.id !== aliadoId)
+    }));
+  };
+
+  const alternarIniciativaAliado = (aliadoId) => {
+    actualizarCombate((cb) => ({
+      ...cb,
+      aliadosActivos: (cb.aliadosActivos || []).map((a) =>
+        a.id === aliadoId ? { ...a, iniciativa: !a.iniciativa } : a
+      )
+    }));
   };
 
   const agregarEnemigo = ({ nombre, rango, notas = '' }) => {
@@ -221,7 +272,7 @@ export default function GestorCombate() {
 
   return (
     <div className="space-y-5">
-      {/* Control de Iniciativa siempre visible */}
+      {/* Control de Iniciativa del jugador */}
       <section className="rounded-xl border border-iron-800 bg-iron-900/90 p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           {combate.iniciativa ? (
@@ -231,7 +282,7 @@ export default function GestorCombate() {
           )}
           <div>
             <div className="text-xs uppercase tracking-wider text-iron-400">
-              Control del combate
+              Tu iniciativa
             </div>
             <div
               className={`text-sm font-bold ${
@@ -302,6 +353,105 @@ export default function GestorCombate() {
       {/* Vista: Combate Activo */}
       {subVista === 'activo' ? (
         <div className="space-y-4">
+          {/* Panel de Aliados (otros jugadores) en combate */}
+          {(aliadosGuardados.length > 0 || aliadosActivos.length > 0) && (
+            <section className="rounded-xl border border-iron-800 bg-iron-900/80 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-iron-400">
+                  <UserCheck className="w-4 h-4 text-ember" />
+                  <span>Aliados en combate ({aliadosActivos.length})</span>
+                </div>
+
+                {aliadosDisponibles.length > 0 && (
+                  <select
+                    defaultValue=""
+                    onChange={(e) => {
+                      sumarAliadoAlCombate(e.target.value);
+                      e.target.value = '';
+                    }}
+                    className="rounded-lg bg-iron-950 border border-iron-700 px-2.5 py-1 text-xs text-amber-300 focus:outline-none focus:border-ember"
+                  >
+                    <option value="">+ Añadir aliado al combate...</option>
+                    {aliadosDisponibles.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.nombre}
+                        {a.rol ? ` (${a.rol})` : ''}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+
+              {aliadosActivos.length === 0 ? (
+                <p className="text-xs text-iron-500">
+                  Selecciona un aliado en el menú superior para rastrear su iniciativa en este combate.
+                </p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {aliadosActivos.map((item) => {
+                    const datos = mapaAliados[item.id];
+                    if (!datos) return null;
+                    return (
+                      <div
+                        key={item.id}
+                        className="rounded-lg bg-iron-950 border border-iron-800 p-2.5 flex items-center justify-between gap-2.5"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-10 h-10 rounded-lg overflow-hidden border border-iron-700 bg-iron-900 flex items-center justify-center shrink-0">
+                            {datos.foto ? (
+                              <img
+                                src={datos.foto}
+                                alt={datos.nombre}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <UserCheck className="w-4 h-4 text-iron-500" />
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="text-xs font-bold text-parchment truncate">
+                              {datos.nombre}
+                            </div>
+                            <div className="text-[10px] text-iron-400 truncate">
+                              Sal +{datos.salud ?? 5} · Ent +{datos.entereza ?? 5} · Imp{' '}
+                              {(datos.impulso ?? 2) > 0
+                                ? `+${datos.impulso ?? 2}`
+                                : datos.impulso ?? 2}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-1 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => alternarIniciativaAliado(item.id)}
+                            className={`px-2 py-1 rounded text-[11px] font-bold border cursor-pointer ${
+                              item.iniciativa
+                                ? 'bg-moss/20 border-moss/50 text-lime-300'
+                                : 'bg-blood/20 border-blood/50 text-red-300'
+                            }`}
+                            title="Cambiar iniciativa de este aliado"
+                          >
+                            {item.iniciativa ? 'Con inic.' : 'Sin inic.'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => quitarAliadoDelCombate(item.id)}
+                            className="p-1 text-iron-500 hover:text-red-400 cursor-pointer"
+                            title="Retirar del combate"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* Añadir oponente rápido */}
           <form
             onSubmit={manejarCrearCustom}
             className="rounded-xl border border-iron-800 bg-iron-900/80 p-4 flex flex-wrap gap-2"
@@ -333,6 +483,7 @@ export default function GestorCombate() {
             </button>
           </form>
 
+          {/* Enemigos en escena */}
           {(combate.enemigos || []).length === 0 ? (
             <div className="rounded-xl border border-dashed border-iron-800 bg-iron-900/40 p-8 text-center space-y-2">
               <p className="text-sm text-parchment-muted">No hay enemigos activos en combate.</p>

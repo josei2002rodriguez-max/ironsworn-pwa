@@ -5,6 +5,7 @@ import {
   User,
   Target,
   Users,
+  UserCheck,
   BookOpen,
   Compass,
   Database,
@@ -16,6 +17,7 @@ import DiceHud from './components/layout/DiceHud.jsx';
 import HojaPersonaje from './components/personaje/HojaPersonaje.jsx';
 import JuramentosList from './components/personaje/JuramentosList.jsx';
 import VinculosPanel from './components/personaje/VinculosPanel.jsx';
+import AliadosPanel from './components/personaje/AliadosPanel.jsx';
 import DiarioSesion from './components/personaje/DiarioSesion.jsx';
 import PanelOraculos from './components/oraculos/PanelOraculos.jsx';
 import MazoRecursos from './components/recursos/MazoRecursos.jsx';
@@ -30,17 +32,19 @@ function SeccionPersonaje() {
 
   const juramentosActivos = (personaje.juramentos || []).filter((j) => !j.completado).length;
   const totalVinculos = (personaje.vinculosLista || []).length;
+  const totalAliados = (campanaActiva.aliados || []).length;
 
   const tabs = [
     { id: 'hoja', etiqueta: 'Hoja', icono: User },
     { id: 'juramentos', etiqueta: `Juramentos (${juramentosActivos})`, icono: Target },
     { id: 'vinculos', etiqueta: `Vínculos (${totalVinculos})`, icono: Users },
+    { id: 'aliados', etiqueta: `Aliados (${totalAliados})`, icono: UserCheck },
     { id: 'diario', etiqueta: `Diario (${campanaActiva.diario?.length || 0})`, icono: BookOpen }
   ];
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-iron-900 border border-iron-800">
+      <div className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 p-1 rounded-xl bg-iron-900 border border-iron-800">
         {tabs.map((tab) => {
           const Icono = tab.icono;
           const activa = subVista === tab.id;
@@ -65,6 +69,7 @@ function SeccionPersonaje() {
       {subVista === 'hoja' && <HojaPersonaje />}
       {subVista === 'juramentos' && <JuramentosList />}
       {subVista === 'vinculos' && <VinculosPanel />}
+      {subVista === 'aliados' && <AliadosPanel />}
       {subVista === 'diario' && <DiarioSesion />}
     </div>
   );

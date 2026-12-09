@@ -12,36 +12,38 @@ import {
   Swords,
   PawPrint,
   Compass,
-  Minus
+  Minus,
+  Pencil,
+  Save,
+  X,
+  Camera
 } from 'lucide-react';
 import recursosOficiales from '../../data/recursos.json';
 import { useGame } from '../../context/GameContext.jsx';
+import { comprimirImagen } from '../../utils/imageHelper.js';
 import CreadorCarta from './CreadorCarta.jsx';
 
 const ESTILOS_TIPO = {
   'Compañero': {
     icono: PawPrint,
-    cabecera: 'bg-emerald-950/70 border-emerald-700/50 text-emerald-300',
-    badge: 'bg-emerald-900/50 text-emerald-300 border-emerald-700/50'
+    cabecera: 'bg-emerald-950/70 border-emerald-700/50 text-emerald-300'
   },
   'Senda': {
     icono: Compass,
-    cabecera: 'bg-amber-950/60 border-amber-700/50 text-amber-300',
-    badge: 'bg-amber-900/40 text-amber-300 border-amber-700/50'
+    cabecera: 'bg-amber-950/60 border-amber-700/50 text-amber-300'
   },
   'Talento de combate': {
     icono: Swords,
-    cabecera: 'bg-red-950/60 border-red-800/50 text-red-300',
-    badge: 'bg-red-900/40 text-red-300 border-red-800/50'
+    cabecera: 'bg-red-950/60 border-red-800/50 text-red-300'
   },
   'Ritual': {
     icono: Sparkles,
-    cabecera: 'bg-indigo-950/60 border-indigo-700/50 text-indigo-300',
-    badge: 'bg-indigo-900/40 text-indigo-300 border-indigo-700/50'
+    cabecera: 'bg-indigo-950/60 border-indigo-700/50 text-indigo-300'
   }
 };
 
-const FILTROS_TIPO = ['Todos', 'Compañero', 'Senda', 'Talento de combate', 'Ritual'];
+const TIPOS_RECURSO = ['Compañero', 'Senda', 'Talento de combate', 'Ritual'];
+const FILTROS_TIPO = ['Todos', ...TIPOS_RECURSO];
 
 function CartaRecurso({
   carta,
@@ -50,44 +52,321 @@ function CartaRecurso({
   onToggleCapacidad,
   onCambiarSalud,
   onCambiarNombreCustom,
+  onGuardarEdicionEquipada,
   onEquipar,
   onDesequipar,
   onClonar,
   onEliminarHomebrew
 }) {
+  const [editando, setEditando] = useState(false);
+  const [borrador, setBorrador] = useState(null);
+
   const estilo = ESTILOS_TIPO[carta.tipo] || ESTILOS_TIPO['Senda'];
   const Icono = estilo.icono;
+
+  const iniciarEdicion = () => {
+    setBorrador({
+      nombre: carta.nombre || '',
+      tipo: carta.tipo || 'Senda',
+      requisito: carta.requisito || '',
+      tieneSalud: Boolean(carta.tieneSalud),
+      saludMax: carta.saludMax || 3,
+      foto: carta.foto || '',
+      capacidades: (carta.capacidades || []).map((c) => ({ ...c }))
+    });
+    setEditando(true);
+  };
+
+  const manejarSubirFotoCarta = async (e) => {
+    const archivo = e.target.files?.[0];
+    if (!archivo) return;
+    try {
+      const dataUrl = await comprimirImagen(archivo, { tamano: 320, calidad: 0.78 });
+      setBorrador((prev) => ({ ...prev, foto: dataUrl }));
+    } catch {
+      // Ignorar si no es imagen
+    } finally {
+      e.target.value = '';
+    }
+  };
+
+  const actualizarCapBorrador = (idx, campo, valor) => {
+    setBorrador((prev) => ({
+      ...prev,
+      capacidades: prev.capacidades.map((c, i) =>
+        i === idx ? { ...c, [campo]: valor } : c
+      )
+    }));
+  };
+
+  const agregarCapBorrador = () => {
+    setBorrador((prev) => ({
+      ...prev,
+      capacidades: [...prev.capacidades, { activa: true, texto: '' }]
+    }));
+  };
+
+  const eliminarCapBorrador = (idx) => {
+    setBorrador((prev) => ({
+      ...prev,
+      capacidades: prev.capacidades.filter((_, i) => i !== idx)
+    }));
+  };
+
+  const confirmarEdicion = () => {
+    if (!borrador || !borrador.nombre.trim()) return;
+    const capsLimpias = borrador.capacidades.filter((c) => c.texto.trim().length > 0);
+    onGuardarEdicionEquipada(carta.instanciaId, {
+      nombre: borrador.nombre.trim(),
+      tipo: borrador.tipo,
+      requisito: borrador.requisito.trim(),
+      tieneSalud: Boolean(borrador.tieneSalud),
+      saludMax: borrador.tieneSalud
+        ? Math.max(1, Math.min(5, Number(borrador.saludMax) || 3))
+        : 0,
+      foto: borrador.foto,
+      capacidades: capsLimpias.length > 0 ? capsLimpias : [{ activa: true, texto: 'Sin descripción.' }]
+    });
+    setEditando(false);
+    setBorrador(null);
+  };
+
+  if (esEquipada && editando && borrador) {
+    return (
+      <article className="rounded-xl border border-ember/60 bg-iron-900 p-4 space-y-3 shadow-lg">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-amber-300">
+            Personalizar carta
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setEditando(false);
+              setBorrador(null);
+            }}
+            className="text-iron-400 hover:text-parchment cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Foto + Nombre + Tipo */}
+        <div className="flex items-start gap-2.5">
+          <div className="flex flex-col items-center gap-1 shrink-0">
+            <div className="w-14 h-14 rounded-lg overflow-hidden border border-iron-700 bg-iron-950 flex items-center justify-center">
+              {borrador.foto ? (
+                <img src={borrador.foto} alt="" className="w-full h-full object-cover" />
+              ) : (
+                <Icono className="w-5 h-5 text-iron-600" />
+              )}
+            </div>
+            <div className="flex gap-1">
+              <label className="px-1.5 py-0.5 rounded bg-iron-800 hover:bg-iron-700 text-[10px] text-parchment border border-iron-700 cursor-pointer flex items-center gap-1">
+                <Camera className="w-2.5 h-2.5 text-ember" />
+                <span>Foto</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={manejarSubirFotoCarta}
+                  className="hidden"
+                />
+              </label>
+              {borrador.foto && (
+                <button
+                  type="button"
+                  onClick={() => setBorrador((b) => ({ ...b, foto: '' }))}
+                  className="p-0.5 rounded bg-blood/15 text-red-300 border border-blood/40 cursor-pointer"
+                  title="Quitar foto"
+                >
+                  <Trash2 className="w-2.5 h-2.5" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="flex-1 space-y-2">
+            <input
+              type="text"
+              value={borrador.nombre}
+              onChange={(e) => setBorrador((b) => ({ ...b, nombre: e.target.value }))}
+              placeholder="Nombre de la carta..."
+              className="w-full rounded-lg bg-iron-950 border border-iron-700 px-2.5 py-1.5 text-xs font-bold text-parchment focus:outline-none focus:border-ember"
+            />
+            <select
+              value={borrador.tipo}
+              onChange={(e) => setBorrador((b) => ({ ...b, tipo: e.target.value }))}
+              className="w-full rounded-lg bg-iron-950 border border-iron-700 px-2.5 py-1.5 text-xs text-parchment focus:outline-none focus:border-ember"
+            >
+              {TIPOS_RECURSO.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <input
+          type="text"
+          value={borrador.requisito}
+          onChange={(e) => setBorrador((b) => ({ ...b, requisito: e.target.value }))}
+          placeholder="Requisito o nota superior..."
+          className="w-full rounded-lg bg-iron-950 border border-iron-700 px-2.5 py-1.5 text-xs text-parchment focus:outline-none focus:border-ember"
+        />
+
+        {/* Salud opcional */}
+        <div className="flex items-center justify-between rounded-lg bg-iron-950 border border-iron-800 px-2.5 py-1.5">
+          <label className="inline-flex items-center gap-1.5 text-xs text-parchment cursor-pointer">
+            <input
+              type="checkbox"
+              checked={borrador.tieneSalud}
+              onChange={(e) => setBorrador((b) => ({ ...b, tieneSalud: e.target.checked }))}
+              className="accent-ember"
+            />
+            <Heart className="w-3.5 h-3.5 text-red-400" />
+            <span>Medidor de salud</span>
+          </label>
+          {borrador.tieneSalud && (
+            <input
+              type="number"
+              min={1}
+              max={5}
+              value={borrador.saludMax}
+              onChange={(e) => setBorrador((b) => ({ ...b, saludMax: Number(e.target.value) }))}
+              className="w-12 rounded bg-iron-900 border border-iron-700 px-1.5 py-0.5 text-xs text-center font-bold text-amber-300"
+            />
+          )}
+        </div>
+
+        {/* Capacidades editables + botón añadir mejora */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] uppercase tracking-wider text-iron-400">
+              Capacidades / Mejoras ({borrador.capacidades.length})
+            </span>
+            <button
+              type="button"
+              onClick={agregarCapBorrador}
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-iron-800 hover:bg-iron-700 text-[11px] font-semibold text-amber-300 border border-iron-700 cursor-pointer"
+            >
+              <Plus className="w-3 h-3" />
+              <span>Añadir mejora</span>
+            </button>
+          </div>
+
+          <div className="space-y-2 max-h-60 overflow-y-auto pr-0.5">
+            {borrador.capacidades.map((cap, idx) => (
+              <div key={idx} className="flex items-start gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => actualizarCapBorrador(idx, 'activa', !cap.activa)}
+                  className={`mt-1.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 cursor-pointer ${
+                    cap.activa
+                      ? 'bg-ember border-amber-400 text-iron-950'
+                      : 'bg-iron-950 border-iron-600 text-transparent'
+                  }`}
+                  title="Activar/desactivar mejora"
+                >
+                  <Check className="w-3 h-3 stroke-[3]" />
+                </button>
+                <textarea
+                  rows={2}
+                  value={cap.texto}
+                  onChange={(e) => actualizarCapBorrador(idx, 'texto', e.target.value)}
+                  placeholder={`Mejora ${idx + 1}...`}
+                  className="flex-1 rounded-lg bg-iron-950 border border-iron-700 px-2 py-1.5 text-xs text-parchment focus:outline-none focus:border-ember resize-none"
+                />
+                {borrador.capacidades.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => eliminarCapBorrador(idx)}
+                    className="mt-1.5 p-1 text-iron-500 hover:text-red-400 cursor-pointer"
+                    title="Eliminar mejora"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex justify-end gap-2 pt-1 border-t border-iron-800">
+          <button
+            type="button"
+            onClick={() => {
+              setEditando(false);
+              setBorrador(null);
+            }}
+            className="px-3 py-1.5 rounded-lg bg-iron-800 text-xs text-parchment-muted cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            onClick={confirmarEdicion}
+            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-ember hover:bg-amber-600 text-iron-950 font-bold text-xs cursor-pointer"
+          >
+            <Save className="w-3.5 h-3.5" />
+            <span>Guardar cambios</span>
+          </button>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article className="rounded-xl border border-iron-700 bg-iron-900/95 shadow-lg overflow-hidden flex flex-col justify-between">
       <div>
         {/* Cabecera estilo carta física */}
-        <div className={`px-4 py-2.5 border-b flex items-center justify-between gap-2 ${estilo.cabecera}`}>
+        <div
+          className={`px-4 py-2.5 border-b flex items-center justify-between gap-2 ${estilo.cabecera}`}
+        >
           <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest">
             <Icono className="w-3.5 h-3.5 shrink-0" />
             <span>{carta.tipo}</span>
           </div>
-          {carta.origen === 'homebrew' && (
-            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-iron-950/70 text-amber-300 border border-ember/40">
-              Homebrew
-            </span>
-          )}
+          <div className="flex items-center gap-1.5">
+            {carta.origen === 'homebrew' && (
+              <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-iron-950/70 text-amber-300 border border-ember/40">
+                Homebrew
+              </span>
+            )}
+            {esEquipada && (
+              <button
+                type="button"
+                onClick={iniciarEdicion}
+                className="p-1 rounded bg-iron-950/50 hover:bg-iron-950/80 text-parchment cursor-pointer"
+                title="Personalizar carta y añadir mejoras"
+              >
+                <Pencil className="w-3 h-3" />
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Cuerpo de la carta */}
         <div className="p-4 space-y-3">
-          <div>
-            <h4 className="text-base font-extrabold tracking-wide uppercase text-parchment">
-              {carta.nombre}
-            </h4>
-            {carta.requisito && (
-              <p className="text-[11px] italic text-iron-400 mt-0.5 leading-snug">
-                {carta.requisito}
-              </p>
+          <div className="flex items-start gap-3">
+            {carta.foto && (
+              <img
+                src={carta.foto}
+                alt={carta.nombre}
+                className="w-12 h-12 rounded-lg object-cover border border-iron-700 shrink-0"
+              />
             )}
+            <div className="min-w-0">
+              <h4 className="text-base font-extrabold tracking-wide uppercase text-parchment">
+                {carta.nombre}
+              </h4>
+              {carta.requisito && (
+                <p className="text-[11px] italic text-iron-400 mt-0.5 leading-snug">
+                  {carta.requisito}
+                </p>
+              )}
+            </div>
           </div>
 
-          {/* Campo de nombre editable si es carta equipada de Compañero */}
           {esEquipada && carta.tipo === 'Compañero' && (
             <input
               type="text"
@@ -98,7 +377,6 @@ function CartaRecurso({
             />
           )}
 
-          {/* Lista de capacidades */}
           <div className="space-y-2">
             {(carta.capacidades || []).map((cap, idx) => {
               if (!cap.texto) return null;
@@ -129,7 +407,7 @@ function CartaRecurso({
         </div>
       </div>
 
-      {/* Pie de carta: medidor de salud de compañero + acciones */}
+      {/* Pie de carta */}
       <div className="px-4 py-3 border-t border-iron-800 bg-iron-950/60 space-y-2.5">
         {carta.tieneSalud && (
           <div className="flex items-center justify-between gap-2">
@@ -187,7 +465,7 @@ function CartaRecurso({
               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blood/15 hover:bg-blood/25 text-red-300 border border-blood/40 text-xs cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              <span>Quitar del mazo</span>
+              <span>Quitar</span>
             </button>
           ) : (
             <button
@@ -205,12 +483,23 @@ function CartaRecurso({
           )}
 
           <div className="flex items-center gap-1.5">
+            {esEquipada && (
+              <button
+                type="button"
+                onClick={iniciarEdicion}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-iron-800 hover:bg-iron-700 text-xs text-amber-300 border border-iron-700 cursor-pointer"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                <span>Editar</span>
+              </button>
+            )}
+
             {onClonar && (
               <button
                 type="button"
                 onClick={() => onClonar(carta)}
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-iron-800 hover:bg-iron-700 text-xs text-parchment-muted hover:text-parchment border border-iron-700 cursor-pointer"
-                title="Clonar como carta Homebrew"
+                title="Clonar como carta Homebrew en la biblioteca"
               >
                 <Copy className="w-3.5 h-3.5" />
                 <span>Clonar</span>
@@ -237,7 +526,7 @@ function CartaRecurso({
 export default function MazoRecursos() {
   const { estado, personaje, actualizarPersonaje, actualizarHomebrew } = useGame();
 
-  const [pestana, setPestana] = useState('equipados'); // 'equipados' | 'biblioteca'
+  const [pestana, setPestana] = useState('equipados');
   const [filtroTipo, setFiltroTipo] = useState('Todos');
   const [busqueda, setBusqueda] = useState('');
   const [mostrarCreador, setMostrarCreador] = useState(false);
@@ -269,6 +558,7 @@ export default function MazoRecursos() {
       ...carta,
       instanciaId: `eq-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
       nombrePersonalizado: '',
+      foto: carta.foto || '',
       saludActual: carta.tieneSalud ? carta.saludMax : 0,
       capacidades: (carta.capacidades || []).map((c) => ({ ...c }))
     };
@@ -327,6 +617,23 @@ export default function MazoRecursos() {
     }));
   };
 
+  const guardarEdicionEquipada = (instanciaId, cambios) => {
+    actualizarPersonaje((pj) => ({
+      ...pj,
+      recursosEquipados: (pj.recursosEquipados || []).map((c) => {
+        if (c.instanciaId !== instanciaId) return c;
+        const saludActualAjustada = cambios.tieneSalud
+          ? Math.min(cambios.saludMax, c.saludActual ?? cambios.saludMax)
+          : 0;
+        return {
+          ...c,
+          ...cambios,
+          saludActual: saludActualAjustada
+        };
+      })
+    }));
+  };
+
   const guardarCartaHomebrew = (nuevaCarta) => {
     actualizarHomebrew((hb) => ({
       ...hb,
@@ -352,7 +659,6 @@ export default function MazoRecursos() {
 
   return (
     <div className="space-y-6">
-      {/* Cabecera */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold text-parchment flex items-center gap-2">
@@ -360,7 +666,7 @@ export default function MazoRecursos() {
             <span>Cartas de Recursos</span>
           </h2>
           <p className="text-xs text-iron-400">
-            Al crear tu personaje eliges 3 recursos. Mejora capacidades con experiencia (2 XP) o adquiere nuevos (3 XP).
+            Pulsa «Editar» en cualquier carta equipada para personalizarla, subirle foto o añadir nuevas mejoras.
           </p>
         </div>
 
@@ -377,7 +683,6 @@ export default function MazoRecursos() {
         </button>
       </div>
 
-      {/* Taller Homebrew */}
       {mostrarCreador && (
         <CreadorCarta
           cartaInicial={cartaAClonar}
@@ -389,7 +694,6 @@ export default function MazoRecursos() {
         />
       )}
 
-      {/* Selector Mazo Equipado vs Biblioteca */}
       <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-iron-900 border border-iron-800">
         <button
           type="button"
@@ -415,7 +719,6 @@ export default function MazoRecursos() {
         </button>
       </div>
 
-      {/* Vista: Mazo Equipado */}
       {pestana === 'equipados' ? (
         equipados.length === 0 ? (
           <div className="rounded-xl border border-dashed border-iron-800 bg-iron-900/40 p-8 text-center space-y-3">
@@ -441,6 +744,7 @@ export default function MazoRecursos() {
                 onToggleCapacidad={toggleCapacidad}
                 onCambiarSalud={cambiarSaludCompanero}
                 onCambiarNombreCustom={cambiarNombreCustom}
+                onGuardarEdicionEquipada={guardarEdicionEquipada}
                 onDesequipar={desequiparCarta}
                 onClonar={iniciarClonado}
               />
@@ -448,7 +752,6 @@ export default function MazoRecursos() {
           </div>
         )
       ) : (
-        /* Vista: Biblioteca */
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 min-w-[200px]">
