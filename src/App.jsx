@@ -9,7 +9,8 @@ import {
   BookOpen,
   Compass,
   Database,
-  Download
+  Download,
+  Scale
 } from 'lucide-react';
 import { GameProvider, useGame } from './context/GameContext.jsx';
 import Navbar from './components/layout/Navbar.jsx';
@@ -22,6 +23,7 @@ import DiarioSesion from './components/personaje/DiarioSesion.jsx';
 import PanelOraculos from './components/oraculos/PanelOraculos.jsx';
 import MazoRecursos from './components/recursos/MazoRecursos.jsx';
 import CompendioMovs from './components/movimientos/CompendioMovs.jsx';
+import GuiaReglas from './components/movimientos/GuiaReglas.jsx';
 import GestorCombate from './components/combate/GestorCombate.jsx';
 import AtlasVerdades from './components/mundo/AtlasVerdades.jsx';
 import GestorDatos from './components/mundo/GestorDatos.jsx';
@@ -71,6 +73,43 @@ function SeccionPersonaje() {
       {subVista === 'vinculos' && <VinculosPanel />}
       {subVista === 'aliados' && <AliadosPanel />}
       {subVista === 'diario' && <DiarioSesion />}
+    </div>
+  );
+}
+
+function SeccionMovimientos() {
+  const [subVista, setSubVista] = useState('movimientos');
+
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-iron-900 border border-iron-800">
+        <button
+          type="button"
+          onClick={() => setSubVista('movimientos')}
+          className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+            subVista === 'movimientos'
+              ? 'bg-ember/20 text-amber-300 border border-ember/40'
+              : 'text-iron-400 hover:text-parchment border border-transparent'
+          }`}
+        >
+          <BookOpen className="w-3.5 h-3.5" />
+          <span>Compendio de Movimientos</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setSubVista('reglas')}
+          className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+            subVista === 'reglas'
+              ? 'bg-ember/20 text-amber-300 border border-ember/40'
+              : 'text-iron-400 hover:text-parchment border border-transparent'
+          }`}
+        >
+          <Scale className="w-3.5 h-3.5" />
+          <span>Guía de Reglas</span>
+        </button>
+      </div>
+
+      {subVista === 'movimientos' ? <CompendioMovs /> : <GuiaReglas />}
     </div>
   );
 }
@@ -220,7 +259,7 @@ function AppShell() {
           {vistaActiva === 'personaje' && <SeccionPersonaje />}
           {vistaActiva === 'oraculos' && <PanelOraculos />}
           {vistaActiva === 'recursos' && <MazoRecursos />}
-          {vistaActiva === 'movimientos' && <CompendioMovs />}
+          {vistaActiva === 'movimientos' && <SeccionMovimientos />}
           {vistaActiva === 'combate' && <GestorCombate />}
           {vistaActiva === 'mundo' && <SeccionMundo />}
         </main>

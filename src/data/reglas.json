@@ -1,0 +1,116 @@
+[
+  {
+    "id": "regla-tiradas",
+    "categoria": "Mecánicas base",
+    "titulo": "Tiradas de Acción, Progreso y Coincidencias",
+    "resumen": "Cómo resolver 1D6 + stat vs 2D10, empates, coincidencias y movimientos de progreso.",
+    "puntos": [
+      { "etiqueta": "Tirada de acción", "detalle": "Lanza 1D6 (dado de acción) + característica indicada + bonificaciones. La puntuación total tiene un tope máximo de 10 (se ignora el exceso) y se compara contra cada uno de los 2D10 (dados de desafío) por separado." },
+      { "etiqueta": "Empates", "detalle": "Los empates siempre se resuelven a favor de los dados de desafío. Tu total debe ser estrictamente mayor que el D10 para vencerlo." },
+      { "etiqueta": "Resultados", "detalle": "Éxito total (supera ambos D10: tomas el control), Éxito parcial (supera solo uno: logras avanzar con un coste) y Fallo (no supera ninguno: Paga el precio)." },
+      { "etiqueta": "Coincidencias", "detalle": "Si ambos D10 muestran el mismo número, ocurre un giro inesperado: una oportunidad destacada en éxito total o una complicación grave en fallo." },
+      { "etiqueta": "Tirada de progreso", "detalle": "Se usa en 4 movimientos: Alcanzar tu destino, Escribir tu epílogo, Terminar la lucha y Cumplir tu juramento. Cuenta las casillas completas (4 marcas cada una, de 0 a 10) y compáralas contra 2D10. El impulso (positivo o negativo) NO aplica." }
+    ]
+  },
+  {
+    "id": "regla-impulso",
+    "categoria": "Mecánicas base",
+    "titulo": "Impulso: Aprovechar, Negativo y Restablecer",
+    "resumen": "Rango de -6 a +10, cancelación de dados de desafío y penalización por impulso negativo.",
+    "puntos": [
+      { "etiqueta": "Rango y persistencia", "detalle": "Oscila entre -6 y +10 y se conserva de escena en escena y entre sesiones." },
+      { "etiqueta": "Aprovechar el impulso", "detalle": "Cuando tu impulso es positivo, después de una tirada de acción puedes cancelar cualquier D10 que sea estrictamente menor que tu impulso actual. Luego estás obligado a restablecer tu impulso a su valor inicial." },
+      { "etiqueta": "Sufrir impulso negativo", "detalle": "Si tu impulso es menor que 0 y su valor absoluto coincide con el resultado del dado de acción (D6), debes cancelar el D6 (solo sumas característica + bonos)." },
+      { "etiqueta": "Impulso máximo e inicial", "detalle": "El máximo empieza en +10 y baja en 1 por cada debilidad marcada. El valor inicial (al restablecer) es +2 con 0 debilidades, +1 con 1 debilidad y 0 con 2 o más debilidades." },
+      { "etiqueta": "Impulso mínimo (-6)", "detalle": "Si tu impulso ya está en -6 y sufres una pérdida adicional, dispara el movimiento Afrontar un contratiempo (absorbe con salud/entereza/suministros o borra progreso)." }
+    ]
+  },
+  {
+    "id": "regla-desafios",
+    "categoria": "Progreso y Daño",
+    "titulo": "Tabla de Niveles de Desafío, Daño y Experiencia",
+    "resumen": "Referencia rápida de marcas por hito/daño, daño recibido y XP al cumplir juramentos.",
+    "tabla": {
+      "columnas": ["Nivel", "Progreso / Daño", "Inflige", "XP (Total / Parcial)"],
+      "filas": [
+        ["Problemático", "3 casillas (12 marcas)", "1 daño / estrés", "1 XP / 0 XP"],
+        ["Peligroso", "2 casillas (8 marcas)", "2 daño / estrés", "2 XP / 1 XP"],
+        ["Formidable", "1 casilla (4 marcas)", "3 daño / estrés", "3 XP / 2 XP"],
+        ["Extremo", "2 marcas", "4 daño / estrés", "4 XP / 3 XP"],
+        ["Épico", "1 marca", "5 daño / estrés", "5 XP / 4 XP"]
+      ]
+    },
+    "puntos": [
+      { "etiqueta": "Infligir daño", "detalle": "Arma letal (espada, hacha, lanza, arco) inflige 2 de daño. Desarmado o arma sencilla/improvisada (escudo, bastón, garrote, roca) inflige 1 de daño. Cada punto de daño registra una unidad de progreso según el nivel del rival." },
+      { "etiqueta": "En caso de duda", "detalle": "Si un coste mecánico no especifica la cantidad de daño, estrés o pérdida, asume Peligroso (-2)." }
+    ]
+  },
+  {
+    "id": "regla-combate",
+    "categoria": "Combate",
+    "titulo": "Iniciativa, Combate en Grupo y Grupos de Enemigos",
+    "resumen": "Qué movimientos puedes hacer según quién tenga el control y cómo agrupar oponentes.",
+    "puntos": [
+      { "etiqueta": "Ganar o perder Iniciativa", "detalle": "Por regla general, un éxito total te da o conserva la iniciativa (incluso en movimientos de sufrimiento si encaja en la ficción). Un éxito parcial o un fallo hace que pierdas la iniciativa." },
+      { "etiqueta": "Con Iniciativa (Proactivo)", "detalle": "Golpear, Crear una ventaja, Terminar la lucha (tras éxito total decisivo), Ayudar a un aliado, Afrontar el peligro (superar obstáculo) o Persuadir (forzar rendición)." },
+      { "etiqueta": "Sin Iniciativa (Reactivo)", "detalle": "Contratacar, Afrontar el peligro (esquivar, defenderte o huir), Cambiar las tornas (1 vez por combate) o Persuadir (rendirte o negociar)." },
+      { "etiqueta": "Aliados (varios PJ)", "detalle": "Cada PJ controla su propia iniciativa, pero todos comparten el contador de progreso contra un mismo oponente. Al Terminar la lucha, solo uno tira por el grupo." },
+      { "etiqueta": "Grupos de enemigos", "detalle": "Puedes agrupar rivales problemáticos o peligrosos en un solo contador: Grupo pequeño (3–5) sube +1 nivel de desafío; Grupo grande (6–10) sube +2 niveles. Más de 10 se dividen en grupos." }
+    ]
+  },
+  {
+    "id": "regla-sufrimiento",
+    "categoria": "Sufrimiento",
+    "titulo": "Salud 0, Entereza 0, Debilidades y Suministros",
+    "resumen": "Tablas D100 de daño/estrés crítico, bloqueos de recuperación y reglas de compañeros.",
+    "tabla": {
+      "columnas": ["D100", "Fallo Soportar el daño (Salud 0)", "Fallo Soportar el estrés (Entereza 0)"],
+      "filas": [
+        ["01–10", "Daño mortal: debes Afrontar la muerte.", "Desbordado: debes Afrontar la desolación."],
+        ["11–20", "Moribundo: Curar en 1–2h o Afrontar la muerte.", "11–25: Te rindes y debes Romper tu juramento."],
+        ["21–35", "Inconsciente 1–2h (si te rematan: Afrontar la muerte).", "26–50: Actúas por miedo en contra de tus intereses."],
+        ["36–50", "Tambaleante: actividad intensa exige tirar de nuevo.", "51–100: Perseveras."],
+        ["51–100", "Maltrecho, pero sigues en pie.", "—"]
+      ]
+    },
+    "puntos": [
+      { "etiqueta": "Elegir debilidad en vez de tirar", "detalle": "Al fallar con Salud 0 puedes marcar Herido o Mutilado en lugar de tirar; con Entereza 0 puedes marcar Conmocionado o Corrompido." },
+      { "etiqueta": "Bloqueo por Condiciones", "detalle": "Herido impide subir Salud (se quita con Curar o Pasar tiempo en una comunidad). Conmocionado impide subir Entereza y Sin suministros impide subir Suministros o Reabastecerte (se quitan al Pasar tiempo en una comunidad)." },
+      { "etiqueta": "Suministros compartidos", "detalle": "Todo el grupo comparte el mismo contador de suministros. Al llegar a 0, todos marcan Sin suministros y las pérdidas extra se pagan con salud, entereza o impulso." },
+      { "etiqueta": "Compañeros (cartas)", "detalle": "Si sacas un 1 en el D6 usando un compañero, cualquier consecuencia negativa recae en él. Si muere (fallo + 1 en D6 + salud 0), ganas 1 XP por cada capacidad activa y pierdes el recurso." }
+    ]
+  },
+  {
+    "id": "regla-viajes-oraculos",
+    "categoria": "Exploración y Oráculos",
+    "titulo": "Viajes y Probabilidades de Pregunta al Oráculo",
+    "resumen": "Cómo asignar nivel de desafío a un viaje y umbrales de la tabla Sí/No.",
+    "tabla": {
+      "columnas": ["Probabilidad (Sí/No)", "Resultado «Sí»", "Referencia de Viaje", "Nivel"],
+      "filas": [
+        ["Casi seguro", "11 o más", "Distancia moderada (misma región)", "Problemático"],
+        ["Probable", "26 o más", "Larga distancia o terreno abrupto", "Peligroso"],
+        ["50/50", "51 o más", "De una región a otra / terreno difícil", "Formidable"],
+        ["Improbable", "76 o más", "A través de varias regiones", "Extremo"],
+        ["Raro", "91 o más", "De extremo a extremo o más allá", "Épico"]
+      ]
+    },
+    "puntos": [
+      { "etiqueta": "Coincidencia en D100", "detalle": "Sacar 11, 22, 33, 44, 55, 66, 77, 88, 99 o 100 en Pregunta al oráculo indica un resultado extremo («¡Claro que sí!» / «¡De ninguna manera!») o un giro argumental." },
+      { "etiqueta": "Regla de oro", "detalle": "Si el viaje es corto y seguro, nárralo sin tirar. Confía primero en tu instinto y usa los oráculos cuando busques sorpresa o inspiración." }
+    ]
+  },
+  {
+    "id": "regla-personaje-xp",
+    "categoria": "Personaje",
+    "titulo": "Creación de Personaje, Vínculos y Experiencia",
+    "resumen": "Los 9 pasos de creación rápida y costes del movimiento Mejorar.",
+    "puntos": [
+      { "etiqueta": "1. Características", "detalle": "Reparte 3, 2, 2, 1 y 1 entre Corazón, Filo, Hierro, Mente y Sombra." },
+      { "etiqueta": "2. Contadores iniciales", "detalle": "Salud +5, Entereza +5, Suministros +5. Impulso +2 (Máximo +10, Inicial +2). Debilidades sin marcar." },
+      { "etiqueta": "3. Vínculos y Recursos", "detalle": "Registra hasta 3 vínculos de trasfondo (1 marca en el contador por cada uno) y selecciona 3 cartas de recursos." },
+      { "etiqueta": "4. Juramentos iniciales", "detalle": "Crea un juramento de trasfondo (extremo o épico), establece el detonante y haz el movimiento Jurar por el Hierro." },
+      { "etiqueta": "5. Gastar Experiencia (Mejorar)", "detalle": "3 XP para adquirir una nueva carta de recurso (cumpliendo sus requisitos). 2 XP para activar una capacidad adicional en un recurso que ya tienes (en cualquier orden)." }
+    ]
+  }
+]
