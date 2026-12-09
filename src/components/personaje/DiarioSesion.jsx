@@ -7,36 +7,103 @@ import {
   Sparkles,
   Flag,
   PenLine,
-  Search
+  Search,
+  Users,
+  Check
 } from 'lucide-react';
 import { useGame } from '../../context/GameContext.jsx';
 
 const TIPOS_ENTRADA = {
   nota: { etiqueta: 'Escena / Nota', icono: PenLine, clase: 'text-parchment bg-iron-800 border-iron-700' },
+  vinculo: { etiqueta: 'Vínculo', icono: Users, clase: 'text-emerald-300 bg-emerald-950/60 border-emerald-700/50' },
   hito: { etiqueta: 'Hito / Juramento', icono: Flag, clase: 'text-amber-300 bg-ember/15 border-ember/40' },
   tirada: { etiqueta: 'Tirada', icono: Dices, clase: 'text-lime-300 bg-moss/15 border-moss/40' },
   oraculo: { etiqueta: 'Oráculo', icono: Sparkles, clase: 'text-sky-300 bg-sky-500/15 border-sky-500/40' }
 };
 
 export default function DiarioSesion() {
-  const { campanaActiva, actualizarCampanaActiva, agregarEntradaDiario } = useGame();
+  const {
+    campanaActiva,
+    actualizarCampanaActiva,
+    actualizarPersonaje,
+    agregarEntradaDiario
+  } = useGame();
 
   const [titulo, setTitulo] = useState('');
   const [texto, setTexto] = useState('');
   const [tipoNuevo, setTipoNuevo] = useState('nota');
+  const [crearTambienVinculo, setCrearTambienVinculo] = useState(false);
+  const [vinculoTipo, setVinculoTipo] = useState('Persona');
+  const [vinculoMejora, setVinculoMejora] = useState('');
   const [filtroTipo, setFiltroTipo] = useState('todos');
   const [busqueda, setBusqueda] = useState('');
+  const [enviadosVinculo, setEnviadosVinculo] = useState({});
+
+  const crearFichaVinculo = ({ nombre, tipo = 'Persona', descripcion = '', mejora = '' }) => {
+    const nuevo = {
+      id: `vinc-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      nombre: nombre.trim() || 'Vínculo sin nombre',
+      tipo,
+      ubicacion: '',
+      descripcion: descripcion.trim(),
+      mejora: mejora.trim(),
+      foto: '',
+      creadoEn: new Date().toISOString()
+    };
+
+    actualizarPersonaje((pj) => ({
+      ...pj,
+      vinculosLista: [nuevo, ...(pj.vinculosLista || [])],
+      vinculosMarcas: Math.min(40, (pj.vinculosMarcas ?? 0) + 1)
+    }));
+  };
+
+  const manejarCambioTipo = (nuevoTipo) => {
+    setTipoNuevo(nuevoTipo);
+    if (nuevoTipo === 'vinculo') {
+      setCrearTambienVinculo(true);
+    }
+  };
 
   const manejarGuardar = (e) => {
     e.preventDefault();
     if (!titulo.trim() && !texto.trim()) return;
+
+    const tituloFinal = titulo.trim() || (tipoNuevo === 'vinculo' ? 'Nuevo vínculo' : 'Nota de sesión');
+
     agregarEntradaDiario({
       tipo: tipoNuevo,
-      titulo: titulo.trim() || 'Nota de sesión',
-      texto: texto.trim()
+      titulo: tituloFinal,
+      texto:
+        crearTambienVinculo && vinculoMejora.trim()
+          ? `${texto.trim()}${texto.trim() ? '\n' : ''}Mejora: ${vinculoMejora.trim()}`
+          : texto.trim()
     });
+
+    if (crearTambienVinculo) {
+      crearFichaVinculo({
+        nombre: tituloFinal,
+        tipo: vinculoTipo,
+        descripcion: texto.trim(),
+        mejora: vinculoMejora.trim()
+      });
+    }
+
     setTitulo('');
     setTexto('');
+    setVinculoMejora('');
+    setCrearTambienVinculo(false);
+    if (tipoNuevo === 'vinculo') setTipoNuevo('nota');
+  };
+
+  const convertirEntradaEnVinculo = (entrada) => {
+    crearFichaVinculo({
+      nombre: entrada.titulo || 'Vínculo desde el diario',
+      tipo: 'Persona',
+      descripcion: entrada.texto || '',
+      mejora: ''
+    });
+    setEnviadosVinculo((prev) => ({ ...prev, [entrada.id]: true }));
   };
 
   const eliminarEntrada = (id) => {
@@ -87,12 +154,16 @@ export default function DiarioSesion() {
               type="text"
               value={titulo}
               onChange={(e) => setTitulo(e.target.value)}
-              placeholder="Título de la escena o suceso..."
+              placeholder={
+                crearTambienVinculo
+                  ? 'Nombre de la persona o comunidad vinculada...'
+                  : 'Título de la escena o suceso...'
+              }
               className="sm:col-span-2 rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-sm text-parchment focus:outline-none focus:border-ember"
             />
             <select
               value={tipoNuevo}
-              onChange={(e) => setTipoNuevo(e.target.value)}
+              onChange={(e) => manejarCambioTipo(e.target.value)}
               className="rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-xs text-parchment focus:outline-none focus:border-ember"
             >
               {Object.entries(TIPOS_ENTRADA).map(([clave, info]) => (
@@ -110,6 +181,41 @@ export default function DiarioSesion() {
             placeholder="Describe qué ocurrió en las Tierras del Hierro, pistas encontradas o decisiones tomadas..."
             className="w-full rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-xs sm:text-sm text-parchment focus:outline-none focus:border-ember"
           />
+
+          {/* Opción sincronizada con Vínculos */}
+          <div className="rounded-lg bg-iron-950 border border-iron-800 p-3 space-y-2.5">
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-300 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={crearTambienVinculo}
+                onChange={(e) => setCrearTambienVinculo(e.target.checked)}
+                className="accent-ember"
+              />
+              <Users className="w-3.5 h-3.5" />
+              <span>Guardar también como ficha en el apartado de Vínculos (+1 marca)</span>
+            </label>
+
+            {crearTambienVinculo && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                <select
+                  value={vinculoTipo}
+                  onChange={(e) => setVinculoTipo(e.target.value)}
+                  className="rounded-lg bg-iron-900 border border-iron-700 px-2.5 py-1.5 text-xs text-parchment focus:outline-none focus:border-ember"
+                >
+                  <option value="Persona">Persona</option>
+                  <option value="Comunidad">Comunidad</option>
+                  <option value="Facción">Facción</option>
+                </select>
+                <input
+                  type="text"
+                  value={vinculoMejora}
+                  onChange={(e) => setVinculoMejora(e.target.value)}
+                  placeholder="Mejora que te ofrece (ej: +1 al Persuadir)..."
+                  className="sm:col-span-2 rounded-lg bg-iron-900 border border-iron-700 px-2.5 py-1.5 text-xs text-parchment focus:outline-none focus:border-ember"
+                />
+              </div>
+            )}
+          </div>
 
           <div className="flex justify-end">
             <button
@@ -170,12 +276,14 @@ export default function DiarioSesion() {
         {entradasFiltradas.length === 0 ? (
           <div className="rounded-xl border border-dashed border-iron-800 bg-iron-900/40 p-6 text-center text-xs text-iron-400">
             No hay entradas en el diario todavía. Puedes escribir una nota arriba o enviar resultados
-            desde el HUD de dados y los juramentos.
+            desde el HUD de dados y los oráculos.
           </div>
         ) : (
           entradasFiltradas.map((entrada) => {
             const meta = TIPOS_ENTRADA[entrada.tipo] || TIPOS_ENTRADA.nota;
             const Icono = meta.icono;
+            const yaEnviado = Boolean(enviadosVinculo[entrada.id]);
+
             return (
               <article
                 key={entrada.id}
@@ -199,14 +307,37 @@ export default function DiarioSesion() {
                     )}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => eliminarEntrada(entrada.id)}
-                    className="p-1 text-iron-500 hover:text-red-400 cursor-pointer shrink-0"
-                    title="Eliminar entrada"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => convertirEntradaEnVinculo(entrada)}
+                      disabled={yaEnviado}
+                      className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] border cursor-pointer ${
+                        yaEnviado
+                          ? 'bg-moss/15 border-moss/40 text-lime-300'
+                          : 'bg-iron-800 hover:bg-iron-700 text-parchment-muted hover:text-emerald-300 border-iron-700'
+                      }`}
+                      title="Guardar esta entrada como ficha en Vínculos"
+                    >
+                      {yaEnviado ? (
+                        <Check className="w-3 h-3" />
+                      ) : (
+                        <Users className="w-3 h-3" />
+                      )}
+                      <span className="hidden sm:inline">
+                        {yaEnviado ? 'En Vínculos' : 'A Vínculos'}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => eliminarEntrada(entrada.id)}
+                      className="p-1 text-iron-500 hover:text-red-400 cursor-pointer"
+                      title="Eliminar entrada"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
 
                 {entrada.texto && (

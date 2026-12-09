@@ -6,11 +6,8 @@ import {
   Dices,
   CheckCircle2,
   XCircle,
-  Users,
   Sparkles,
-  Minus,
-  Flag,
-  BookPlus
+  Flag
 } from 'lucide-react';
 import { useGame } from '../../context/GameContext.jsx';
 import { ejecutarTiradaProgreso, ETIQUETAS_RESULTADO } from '../../utils/diceEngine.js';
@@ -58,9 +55,6 @@ export const RANGOS_DESAFIO = {
   }
 };
 
-/**
- * Dibuja las 10 casillas de un contador de progreso de Ironsworn (4 trazos en estrella por casilla).
- */
 export function ContadorProgreso({ marcas = 0 }) {
   const casillasCompletas = Math.floor(marcas / 4);
   return (
@@ -146,17 +140,10 @@ export default function JuramentosList() {
     agregarEntradaDiario
   } = useGame();
 
-  // Formulario nuevo juramento
   const [tituloJuramento, setTituloJuramento] = useState('');
   const [rangoJuramento, setRangoJuramento] = useState('peligroso');
   const [esTrasfondo, setEsTrasfondo] = useState(false);
-
-  // Resultados de tiradas de progreso en pantalla (por id de juramento o 'epilogo')
   const [tiradasLocales, setTiradasLocales] = useState({});
-
-  // Formulario nuevo vínculo
-  const [nombreVinculo, setNombreVinculo] = useState('');
-  const [tipoVinculo, setTipoVinculo] = useState('Persona');
 
   const crearJuramento = (e) => {
     e.preventDefault();
@@ -231,47 +218,6 @@ export default function JuramentosList() {
       texto: juramento.titulo
     });
     eliminarJuramento(juramento.id);
-  };
-
-  // Gestión de Vínculos
-  const agregarVinculo = (e) => {
-    e.preventDefault();
-    if (!nombreVinculo.trim()) return;
-    const nuevo = {
-      id: `vinc-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-      nombre: nombreVinculo.trim(),
-      tipo: tipoVinculo
-    };
-    actualizarPersonaje((pj) => ({
-      ...pj,
-      vinculosLista: [nuevo, ...(pj.vinculosLista || [])],
-      vinculosMarcas: Math.min(40, (pj.vinculosMarcas ?? 0) + 1)
-    }));
-    setNombreVinculo('');
-  };
-
-  const ajustarMarcasVinculos = (delta) => {
-    actualizarPersonaje((pj) => ({
-      ...pj,
-      vinculosMarcas: Math.max(0, Math.min(40, (pj.vinculosMarcas ?? 0) + delta))
-    }));
-  };
-
-  const eliminarVinculo = (id) => {
-    actualizarPersonaje((pj) => ({
-      ...pj,
-      vinculosLista: (pj.vinculosLista || []).filter((v) => v.id !== id)
-    }));
-  };
-
-  const tirarEpilogo = () => {
-    const casillas = Math.floor((personaje.vinculosMarcas ?? 0) / 4);
-    const tirada = ejecutarTiradaProgreso({
-      etiqueta: 'Escribir tu epílogo',
-      progreso: casillas
-    });
-    registrarTirada(tirada);
-    setTiradasLocales((prev) => ({ ...prev, epilogo: tirada }));
   };
 
   const juramentosActivos = (personaje.juramentos || []).filter((j) => !j.completado);
@@ -380,7 +326,6 @@ export default function JuramentosList() {
 
                   <ContadorProgreso marcas={jur.marcas} />
 
-                  {/* Botones de control de progreso */}
                   <div className="flex flex-wrap items-center gap-2 pt-1">
                     <button
                       type="button"
@@ -395,7 +340,6 @@ export default function JuramentosList() {
                       type="button"
                       onClick={() => modificarMarcasJuramento(jur.id, 1)}
                       className="px-2.5 py-1.5 rounded-lg bg-iron-800 hover:bg-iron-700 text-xs text-parchment border border-iron-700 cursor-pointer"
-                      title="Añadir 1 marca manual"
                     >
                       +1 marca
                     </button>
@@ -404,7 +348,6 @@ export default function JuramentosList() {
                       type="button"
                       onClick={() => modificarMarcasJuramento(jur.id, -1)}
                       className="px-2.5 py-1.5 rounded-lg bg-iron-800 hover:bg-iron-700 text-xs text-iron-400 hover:text-parchment border border-iron-700 cursor-pointer"
-                      title="Quitar 1 marca"
                     >
                       -1
                     </button>
@@ -431,7 +374,6 @@ export default function JuramentosList() {
                     </button>
                   </div>
 
-                  {/* Resultado de la tirada Cumplir tu juramento */}
                   {tirada && (
                     <div
                       className={`rounded-lg bg-iron-950 border p-3 space-y-2 ${
@@ -505,7 +447,6 @@ export default function JuramentosList() {
           </div>
         )}
 
-        {/* Juramentos ya cumplidos */}
         {juramentosCumplidos.length > 0 && (
           <details className="rounded-xl border border-iron-800 bg-iron-900/50 p-4">
             <summary className="text-xs font-bold uppercase tracking-wider text-iron-400 cursor-pointer">
@@ -534,132 +475,6 @@ export default function JuramentosList() {
               ))}
             </ul>
           </details>
-        )}
-      </section>
-
-      {/* Sección de Vínculos */}
-      <section className="rounded-xl border border-iron-800 bg-iron-900/80 p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-iron-400">
-            <Users className="w-4 h-4 text-ember" />
-            <span>Vínculos y Epílogo</span>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => ajustarMarcasVinculos(-1)}
-              className="p-1.5 rounded bg-iron-800 hover:bg-iron-700 text-parchment cursor-pointer"
-              title="Restar 1 marca de vínculo"
-            >
-              <Minus className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => ajustarMarcasVinculos(1)}
-              className="p-1.5 rounded bg-iron-800 hover:bg-iron-700 text-parchment cursor-pointer"
-              title="Sumar 1 marca de vínculo"
-            >
-              <Plus className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={tirarEpilogo}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-iron-800 hover:bg-iron-700 text-xs font-semibold text-amber-300 border border-iron-700 cursor-pointer"
-            >
-              <Dices className="w-3.5 h-3.5" />
-              <span>Escribir epílogo</span>
-            </button>
-          </div>
-        </div>
-
-        <ContadorProgreso marcas={personaje.vinculosMarcas ?? 0} />
-
-        {tiradasLocales.epilogo && (
-          <div
-            className={`rounded-lg bg-iron-950 border p-3 flex flex-wrap items-center justify-between gap-2 ${
-              ETIQUETAS_RESULTADO[tiradasLocales.epilogo.resultado].claseBorde
-            }`}
-          >
-            <span className="text-xs text-parchment-muted">
-              Epílogo — Progreso <strong>{tiradasLocales.epilogo.totalAccion}</strong> vs{' '}
-              <strong>
-                [{tiradasLocales.epilogo.desafio1}, {tiradasLocales.epilogo.desafio2}]
-              </strong>
-            </span>
-            <div className="flex items-center gap-2">
-              <span
-                className={`text-xs font-bold px-2 py-0.5 rounded border ${
-                  ETIQUETAS_RESULTADO[tiradasLocales.epilogo.resultado].claseBadge
-                }`}
-              >
-                {ETIQUETAS_RESULTADO[tiradasLocales.epilogo.resultado].texto}
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  agregarEntradaDiario({
-                    tipo: 'hito',
-                    titulo: `Escribir tu epílogo — ${
-                      ETIQUETAS_RESULTADO[tiradasLocales.epilogo.resultado].texto
-                    }`,
-                    texto: `Progreso ${tiradasLocales.epilogo.totalAccion} vs [${tiradasLocales.epilogo.desafio1}, ${tiradasLocales.epilogo.desafio2}]`
-                  })
-                }
-                className="p-1 rounded bg-iron-800 hover:bg-iron-700 text-parchment cursor-pointer"
-                title="Enviar al diario"
-              >
-                <BookPlus className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Añadir persona o comunidad vinculada */}
-        <form onSubmit={agregarVinculo} className="flex flex-wrap gap-2">
-          <input
-            type="text"
-            value={nombreVinculo}
-            onChange={(e) => setNombreVinculo(e.target.value)}
-            placeholder="Nombre de persona o comunidad..."
-            className="flex-1 min-w-[180px] rounded-lg bg-iron-950 border border-iron-700 px-3 py-1.5 text-xs text-parchment focus:outline-none focus:border-ember"
-          />
-          <select
-            value={tipoVinculo}
-            onChange={(e) => setTipoVinculo(e.target.value)}
-            className="rounded-lg bg-iron-950 border border-iron-700 px-2.5 py-1.5 text-xs text-parchment focus:outline-none focus:border-ember"
-          >
-            <option value="Persona">Persona</option>
-            <option value="Comunidad">Comunidad</option>
-          </select>
-          <button
-            type="submit"
-            className="px-3 py-1.5 rounded-lg bg-ember hover:bg-amber-600 text-iron-950 text-xs font-bold cursor-pointer"
-          >
-            Forjar vínculo (+1)
-          </button>
-        </form>
-
-        {(personaje.vinculosLista || []).length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {personaje.vinculosLista.map((v) => (
-              <div
-                key={v.id}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-iron-950 border border-iron-700 text-xs"
-              >
-                <span className="text-[10px] uppercase text-ember font-semibold">{v.tipo}</span>
-                <span className="text-parchment">{v.nombre}</span>
-                <button
-                  type="button"
-                  onClick={() => eliminarVinculo(v.id)}
-                  className="text-iron-500 hover:text-red-400 cursor-pointer"
-                  title="Quitar de la lista"
-                >
-                  <Trash2 className="w-3 h-3" />
-                </button>
-              </div>
-            ))}
-          </div>
         )}
       </section>
     </div>
