@@ -12,9 +12,12 @@ import {
   RotateCcw,
   ScrollText,
   FolderPlus,
-  Check
+  Check,
+  Camera,
+  Trash2
 } from 'lucide-react';
 import { useGame } from '../../context/GameContext.jsx';
+import { comprimirImagen } from '../../utils/imageHelper.js';
 
 const CARACTERISTICAS = [
   { clave: 'corazon', nombre: 'Corazón', desc: 'Coraje, empatía, lealtad' },
@@ -71,6 +74,25 @@ export default function HojaPersonaje() {
 
   const [creandoCampana, setCreandoCampana] = useState(false);
   const [nombreNuevaCampana, setNombreNuevaCampana] = useState('');
+  const [errorFoto, setErrorFoto] = useState('');
+
+  const manejarSubirFoto = async (evento) => {
+    const archivo = evento.target.files?.[0];
+    if (!archivo) return;
+    setErrorFoto('');
+    try {
+      const dataUrl = await comprimirImagen(archivo, { tamano: 360, calidad: 0.8 });
+      actualizarPersonaje((pj) => ({ ...pj, foto: dataUrl }));
+    } catch (err) {
+      setErrorFoto(err.message);
+    } finally {
+      evento.target.value = '';
+    }
+  };
+
+  const quitarFoto = () => {
+    actualizarPersonaje((pj) => ({ ...pj, foto: '' }));
+  };
 
   const cambiarStat = (clave, delta) => {
     actualizarPersonaje((pj) => {
@@ -108,7 +130,6 @@ export default function HojaPersonaje() {
     setCreandoCampana(false);
   };
 
-  // Verifica si el reparto actual coincide con el estándar 3, 2, 2, 1, 1
   const valoresOrdenados = Object.values(personaje.caracteristicas)
     .slice()
     .sort((a, b) => b - a)
@@ -196,72 +217,122 @@ export default function HojaPersonaje() {
         )}
       </section>
 
-      {/* Identidad del personaje */}
+      {/* Identidad del personaje + Retrato */}
       <section className="rounded-xl border border-iron-800 bg-iron-900/80 p-5 space-y-4">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-iron-400">
           <User className="w-4 h-4 text-ember" />
           <span>Identidad del Juramentado</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label className="block text-[11px] uppercase tracking-wider text-iron-400 mb-1">
-              Nombre del personaje
-            </label>
-            <input
-              type="text"
-              value={personaje.nombre}
-              onChange={(e) =>
-                actualizarPersonaje((pj) => ({ ...pj, nombre: e.target.value }))
-              }
-              className="w-full rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-sm font-semibold text-parchment focus:outline-none focus:border-ember"
-            />
+        <div className="flex flex-col sm:flex-row gap-4 items-start">
+          {/* Retrato del personaje */}
+          <div className="flex sm:flex-col items-center gap-3 sm:gap-2 shrink-0 w-full sm:w-32">
+            <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden border border-iron-700 bg-iron-950 flex items-center justify-center shrink-0">
+              {personaje.foto ? (
+                <img
+                  src={personaje.foto}
+                  alt={personaje.nombre}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <User className="w-10 h-10 text-iron-600" />
+              )}
+            </div>
+
+            <div className="flex sm:w-full items-center justify-center gap-1.5">
+              <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-iron-800 hover:bg-iron-700 text-[11px] font-semibold text-parchment border border-iron-700 cursor-pointer">
+                <Camera className="w-3.5 h-3.5 text-ember" />
+                <span>{personaje.foto ? 'Cambiar' : 'Subir foto'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={manejarSubirFoto}
+                  className="hidden"
+                />
+              </label>
+
+              {personaje.foto && (
+                <button
+                  type="button"
+                  onClick={quitarFoto}
+                  className="p-1.5 rounded-lg bg-blood/15 hover:bg-blood/25 text-red-300 border border-blood/40 cursor-pointer"
+                  title="Quitar imagen"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
 
-          <div>
-            <label className="block text-[11px] uppercase tracking-wider text-iron-400 mb-1">
-              Nombre de la campaña
-            </label>
-            <input
-              type="text"
-              value={campanaActiva.nombre}
-              onChange={(e) =>
-                actualizarCampanaActiva((c) => ({ ...c, nombre: e.target.value }))
-              }
-              className="w-full rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-sm text-parchment focus:outline-none focus:border-ember"
-            />
-          </div>
-        </div>
+          {/* Campos de texto */}
+          <div className="flex-1 w-full space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] uppercase tracking-wider text-iron-400 mb-1">
+                  Nombre del personaje
+                </label>
+                <input
+                  type="text"
+                  value={personaje.nombre}
+                  onChange={(e) =>
+                    actualizarPersonaje((pj) => ({ ...pj, nombre: e.target.value }))
+                  }
+                  className="w-full rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-sm font-semibold text-parchment focus:outline-none focus:border-ember"
+                />
+              </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label className="block text-[11px] uppercase tracking-wider text-iron-400 mb-1">
-              Concepto y trasfondo
-            </label>
-            <textarea
-              rows={2}
-              value={personaje.concepto}
-              onChange={(e) =>
-                actualizarPersonaje((pj) => ({ ...pj, concepto: e.target.value }))
-              }
-              placeholder="Motivaciones, pasado, comunidad de origen..."
-              className="w-full rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-xs text-parchment focus:outline-none focus:border-ember resize-none"
-            />
-          </div>
+              <div>
+                <label className="block text-[11px] uppercase tracking-wider text-iron-400 mb-1">
+                  Nombre de la campaña
+                </label>
+                <input
+                  type="text"
+                  value={campanaActiva.nombre}
+                  onChange={(e) =>
+                    actualizarCampanaActiva((c) => ({ ...c, nombre: e.target.value }))
+                  }
+                  className="w-full rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-sm text-parchment focus:outline-none focus:border-ember"
+                />
+              </div>
+            </div>
 
-          <div>
-            <label className="block text-[11px] uppercase tracking-wider text-iron-400 mb-1">
-              Equipo relevante
-            </label>
-            <textarea
-              rows={2}
-              value={personaje.equipo}
-              onChange={(e) =>
-                actualizarPersonaje((pj) => ({ ...pj, equipo: e.target.value }))
-              }
-              placeholder="Armas, armadura, reliquias u objetos de valor narrativo..."
-              className="w-full rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-xs text-parchment focus:outline-none focus:border-ember resize-none"
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] uppercase tracking-wider text-iron-400 mb-1">
+                  Concepto y trasfondo
+                </label>
+                <textarea
+                  rows={2}
+                  value={personaje.concepto}
+                  onChange={(e) =>
+                    actualizarPersonaje((pj) => ({ ...pj, concepto: e.target.value }))
+                  }
+                  placeholder="Motivaciones, pasado, comunidad de origen..."
+                  className="w-full rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-xs text-parchment focus:outline-none focus:border-ember resize-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] uppercase tracking-wider text-iron-400 mb-1">
+                  Equipo relevante
+                </label>
+                <textarea
+                  rows={2}
+                  value={personaje.equipo}
+                  onChange={(e) =>
+                    actualizarPersonaje((pj) => ({ ...pj, equipo: e.target.value }))
+                  }
+                  placeholder="Armas, armadura, reliquias u objetos de valor narrativo..."
+                  className="w-full rounded-lg bg-iron-950 border border-iron-700 px-3 py-2 text-xs text-parchment focus:outline-none focus:border-ember resize-none"
+                />
+              </div>
+            </div>
+
+            {errorFoto && (
+              <p className="text-xs text-red-300 bg-blood/20 border border-blood/50 rounded-lg px-3 py-1.5">
+                {errorFoto}
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -324,7 +395,6 @@ export default function HojaPersonaje() {
 
       {/* Medidores vitales e Impulso */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Impulso */}
         <div className="rounded-xl border border-iron-800 bg-iron-900/80 p-5 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-300">
@@ -376,7 +446,6 @@ export default function HojaPersonaje() {
           </div>
         </div>
 
-        {/* Salud, Entereza y Suministros */}
         <div className="rounded-xl border border-iron-800 bg-iron-900/80 p-5 space-y-3">
           <h3 className="text-xs font-bold uppercase tracking-widest text-iron-400">
             Estado y Recursos Vitales
@@ -400,7 +469,6 @@ export default function HojaPersonaje() {
                     </div>
                   </div>
 
-                  {/* Barra de 5 segmentos */}
                   <div className="flex-1 flex items-center gap-1">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <div
@@ -447,8 +515,7 @@ export default function HojaPersonaje() {
             <span>Experiencia</span>
           </div>
           <div className="text-xs text-parchment-muted">
-            Disponible:{' '}
-            <strong className="text-amber-300">{xpDisponible} XP</strong>{' '}
+            Disponible: <strong className="text-amber-300">{xpDisponible} XP</strong>{' '}
             <span className="text-iron-500">(Nuevo recurso: 3 · Mejora: 2)</span>
           </div>
         </div>

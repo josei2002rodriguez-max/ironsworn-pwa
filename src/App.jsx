@@ -155,19 +155,29 @@ function AppShell() {
         vistaActiva={vistaActiva}
         onCambiarVista={setVistaActiva}
         nombrePersonaje={personaje.nombre}
+        fotoPersonaje={personaje.foto}
       />
 
       <div className="flex-1 flex flex-col min-w-0 pb-32 md:pb-20">
         {/* Cabecera superior */}
         <header className="sticky top-0 z-20 border-b border-iron-800 bg-iron-900/90 backdrop-blur px-4 py-3 flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-sm sm:text-base font-bold text-parchment truncate">
-              {campanaActiva.nombre}
-            </h2>
-            <p className="text-xs text-iron-400 truncate">
-              {personaje.nombre} · XP disponible:{' '}
-              {Math.max(0, (personaje.xpGanada ?? 0) - (personaje.xpGastada ?? 0))}
-            </p>
+          <div className="flex items-center gap-2.5 min-w-0">
+            {personaje.foto && (
+              <img
+                src={personaje.foto}
+                alt={personaje.nombre}
+                className="md:hidden w-8 h-8 rounded-lg object-cover border border-ember/50 shrink-0"
+              />
+            )}
+            <div className="min-w-0">
+              <h2 className="text-sm sm:text-base font-bold text-parchment truncate">
+                {campanaActiva.nombre}
+              </h2>
+              <p className="text-xs text-iron-400 truncate">
+                {personaje.nombre} · XP disponible:{' '}
+                {Math.max(0, (personaje.xpGanada ?? 0) - (personaje.xpGastada ?? 0))}
+              </p>
+            </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">

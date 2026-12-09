@@ -18,15 +18,28 @@ export const PESTANAS = [
   { id: 'mundo', etiqueta: 'Mundo', icono: Compass }
 ];
 
-export default function Navbar({ vistaActiva, onCambiarVista, nombrePersonaje }) {
+export default function Navbar({
+  vistaActiva,
+  onCambiarVista,
+  nombrePersonaje,
+  fotoPersonaje
+}) {
   return (
     <>
-      {/* Barra lateral fija en escritorio (pantallas medianas y grandes) */}
+      {/* Barra lateral fija en escritorio */}
       <aside className="hidden md:flex md:flex-col md:w-60 md:shrink-0 border-r border-iron-800 bg-iron-900 min-h-screen sticky top-0 h-screen z-30">
         <div className="p-5 border-b border-iron-800 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-iron-800 border border-ember/40 flex items-center justify-center text-ember shrink-0">
-            <Shield className="w-5 h-5" />
-          </div>
+          {fotoPersonaje ? (
+            <img
+              src={fotoPersonaje}
+              alt={nombrePersonaje}
+              className="w-10 h-10 rounded-lg object-cover border border-ember/50 shrink-0"
+            />
+          ) : (
+            <div className="w-10 h-10 rounded-lg bg-iron-800 border border-ember/40 flex items-center justify-center text-ember shrink-0">
+              <Shield className="w-5 h-5" />
+            </div>
+          )}
           <div className="min-w-0">
             <h1 className="text-sm font-bold tracking-widest uppercase text-parchment truncate">
               Ironsworn

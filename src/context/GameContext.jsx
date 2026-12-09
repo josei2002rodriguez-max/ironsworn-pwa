@@ -6,6 +6,7 @@ const STORAGE_KEY = 'ironsworn_pwa_state_v1';
 export function crearPersonajeInicial() {
   return {
     nombre: 'Juramentado sin nombre',
+    foto: '',
     concepto: '',
     equipo: 'Lanza, escudo de madera, capa de viaje raída y cuchillo mellado.',
     caracteristicas: {
@@ -44,12 +45,53 @@ export function crearCampanaInicial(nombre = 'Crónica de las Tierras del Hierro
     nombre,
     creadaEn: new Date().toISOString(),
     personaje: crearPersonajeInicial(),
+    aliados: [],
     diario: [],
     combate: {
       iniciativa: true,
-      enemigos: []
+      enemigos: [],
+      aliadosActivos: []
     },
     verdades: {}
+  };
+}
+
+function normalizarCampana(campana) {
+  const basePj = crearPersonajeInicial();
+  return {
+    ...campana,
+    aliados: Array.isArray(campana?.aliados) ? campana.aliados : [],
+    diario: Array.isArray(campana?.diario) ? campana.diario : [],
+    verdades: campana?.verdades || {},
+    combate: {
+      iniciativa: campana?.combate?.iniciativa ?? true,
+      enemigos: Array.isArray(campana?.combate?.enemigos) ? campana.combate.enemigos : [],
+      aliadosActivos: Array.isArray(campana?.combate?.aliadosActivos)
+        ? campana.combate.aliadosActivos
+        : []
+    },
+    personaje: {
+      ...basePj,
+      ...(campana?.personaje || {}),
+      foto: campana?.personaje?.foto || '',
+      caracteristicas: {
+        ...basePj.caracteristicas,
+        ...(campana?.personaje?.caracteristicas || {})
+      },
+      debilidades: {
+        ...basePj.debilidades,
+        ...(campana?.personaje?.debilidades || {})
+      },
+      vinculosLista: Array.isArray(campana?.personaje?.vinculosLista)
+        ? campana.personaje.vinculosLista
+        : [],
+      juramentos: Array.isArray(campana?.personaje?.juramentos)
+        ? campana.personaje.juramentos
+        : [],
+      recursosEquipados: Array.isArray(campana?.personaje?.recursosEquipados)
+        ? campana.personaje.recursosEquipados
+        : []
+    }
   };
 }
 
@@ -78,6 +120,7 @@ function cargarEstadoGuardado() {
     }
     return {
       ...parsed,
+      campanas: parsed.campanas.map(normalizarCampana),
       homebrew: {
         oraculos: parsed.homebrew?.oraculos || [],
         recursos: parsed.homebrew?.recursos || [],
@@ -229,15 +272,25 @@ export function GameProvider({ children }) {
 
   const importarPaquete = (paquete) => {
     if (paquete.tipo === 'todo') {
-      setEstado(paquete.datos);
+      const datos = paquete.datos;
+      setEstado({
+        ...datos,
+        campanas: (datos.campanas || []).map(normalizarCampana),
+        homebrew: {
+          oraculos: datos.homebrew?.oraculos || [],
+          recursos: datos.homebrew?.recursos || [],
+          movimientos: datos.homebrew?.movimientos || [],
+          pnjs: datos.homebrew?.pnjs || []
+        }
+      });
       return 'Respaldo total restaurado correctamente.';
     }
 
     if (paquete.tipo === 'campana') {
-      const importada = {
+      const importada = normalizarCampana({
         ...paquete.datos,
         id: `campana-${Date.now()}`
-      };
+      });
       setEstado((prev) => ({
         ...prev,
         campanaActivaId: importada.id,
